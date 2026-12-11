@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koyi Hausa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident coach — premium and grown-up, never childish.
+   IDEA: Kano indigo cloth and zanko wall reliefs — a deep teal field stitched with geometric relief.
+   PICTURE: the home hero: patterned field, progress ring for the 60-day journey, the next lesson as a big card.
+   COLOUR and TYPE: deep teal lead, ochre gold support, terracotta accent, plum and sky for variety; Sora for display and Hausa words, Plus Jakarta Sans for UI.
+   LAYOUT: app shell — slim top bar, scrolling content in a 720px column, fixed bottom menu with five tabs. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f0e8,#0c1110);--surface:light-dark(#ffffff,#151c1a);--surface2:light-dark(#ebe6da,#1d2624);
+--ink:light-dark(#13201c,#eef3ef);--soft:light-dark(#5b6a64,#98aaa3);--line:light-dark(#e0d9ca,#25302d);
+--brand:light-dark(#0f5b52,#13695f);--brand2:light-dark(#0a4740,#0e4f47);--gold:#d9a441;--gold-ink:#2a1d05;
+--clay:#c0582f;--plum:#6b4a8a;--sky:#2f6f9f;--leaf:#3d8a52;--rose:#b84a62;
+--ok:light-dark(#1f8a5b,#45c08a);--bad:light-dark(#c8492f,#ef7a5f);
+--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px light-dark(rgba(19,32,28,.08),rgba(0,0,0,.35));
+--r:20px;--disp:"Sora",system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.hw{font-family:var(--disp);font-weight:700;margin:0;letter-spacing:-.01em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* app bar */
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font:800 17px var(--disp)}
+.ttl{font:700 18px var(--disp)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;min-height:36px}
+.pill svg{width:18px;height:18px}
+.pill.fire{color:var(--clay)}.pill.xp{color:var(--gold)}
+.pill b{color:var(--ink)}
+.tchip{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--gold);background:var(--surface2);cursor:pointer;overflow:hidden}
+.tchip svg{width:100%;height:100%}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px max(2vw,8px) calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--soft);font:600 12px var(--body);padding:4px 0;min-height:52px;cursor:pointer}
+nav.tabs svg{width:24px;height:24px;padding:4px 16px;box-sizing:content-box;border-radius:99px;transition:background .2s}
+nav.tabs button[aria-selected=true]{color:var(--ink)}
+nav.tabs button[aria-selected=true] svg{background:color-mix(in srgb,var(--gold) 28%,transparent);color:var(--ink)}
+
+main{max-width:720px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+.view{animation:fadeup .28s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.view,.card{animation:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px;color:#fff;background:var(--brand);box-shadow:var(--shadow);display:grid;gap:14px;margin-bottom:16px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3Cpath d='M28 16l12 12-12 12-12-12z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");background-size:56px}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.45),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.greet{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.greet h2{font-size:clamp(24px,6vw,30px);line-height:1.1}
+.greet p{margin:2px 0 0;color:#cfe5df;font-size:14px}
+.hrow{display:flex;gap:16px;align-items:center}
+.ring{flex:none;width:96px;height:96px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05}
+.ring .rv b{font:800 26px var(--disp);display:block}.ring .rv small{font-size:11px;color:#cfe5df}
+.hmeta{display:grid;gap:6px}
+.hmeta .lv{font:700 18px var(--disp)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+.hchip svg{width:14px;height:14px}
+.next{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;display:grid;gap:10px}
+.next small{color:#cfe5df;font-size:12px;font-weight:600;letter-spacing:.02em}
+.next b{font:700 19px var(--disp)}
+.next .meta{color:#cfe5df;font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:var(--gold-ink);font:800 16px var(--body);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.cta svg{width:20px;height:20px}
+.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.hero .lnk{color:#f3d9a2}
+.dayplan{display:flex;gap:6px;align-items:center;font-size:13px;color:#cfe5df;flex-wrap:wrap}
+.dots{display:flex;gap:4px}.dots i{width:22px;height:6px;border-radius:99px;background:rgba(255,255,255,.22)}.dots i.on{background:var(--gold)}
+
+/* section headings */
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
+.sh h3{font-size:19px}.sh span,.sh button{color:var(--soft);font-size:13px}.sh .pk{color:var(--gold-ink);font-size:11px}
+
+/* word of the day */
+.wotd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:grid;gap:6px}
+.wotd .tag{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.04em}
+.wotd .hw{font-size:clamp(26px,7vw,34px);color:var(--ink)}
+.wotd .en{font-size:16px;color:var(--soft)}
+.wotd .say{color:var(--clay)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;overflow:hidden;text-align:left;border:0;border-radius:18px;padding:14px;min-height:104px;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.tile svg{width:26px;height:26px}
+.tile b{font:700 16px var(--disp);display:block}.tile small{opacity:.85;font-size:12px}
+.tile::after{content:"";position:absolute;right:-24px;bottom:-24px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.09)}
+.t-gold{background:linear-gradient(140deg,#c58f2c,#9c6c16)}.t-teal{background:linear-gradient(140deg,#16756a,#0b4b44)}
+.t-plum{background:linear-gradient(140deg,#7b5a9c,#4c2f69)}.t-clay{background:linear-gradient(140deg,#cc6a3f,#93401f)}
+.t-sky{background:linear-gradient(140deg,#3a80b3,#1f4f75)}.t-leaf{background:linear-gradient(140deg,#4b9a5f,#2b6239)}
+
+/* course map */
+.lvcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+.lvcard summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:64px}
+.lvcard summary::-webkit-details-marker{display:none}
+.lvic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 16px var(--disp)}
+.lvt{flex:1;display:grid;gap:4px}.lvt b{font:700 17px var(--disp)}.lvt small{color:var(--soft);font-size:13px}
+.chev{width:20px;height:20px;color:var(--soft);transition:transform .2s}
+.lvcard[open] .chev{transform:rotate(180deg)}
+.days{display:grid;gap:6px;padding:0 12px 12px}
+.dayrow{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;min-height:56px;width:100%}
+.dayrow:disabled{opacity:.45;cursor:default}
+.dayrow.cur{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:800;font-size:14px}
+.num.done{background:var(--ok);color:#fff}.dayrow.test .num{background:var(--gold);color:var(--gold-ink)}
+.num svg{width:16px;height:16px}
+.dt{display:grid}.dt b{font-weight:700}.dt small{color:var(--soft);font-size:12px}
+
+.promo{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);background:linear-gradient(120deg,#6b4a8a,#3d2856);color:#fff;border:0;width:100%;text-align:left;cursor:pointer;box-shadow:var(--shadow);margin-top:10px}
+.promo .ico{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.promo svg{width:26px;height:26px}.promo b{font:700 16px var(--disp);display:block}.promo small{opacity:.85}
+
+/* topics */
+.search{position:relative;margin-bottom:14px}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--soft)}
+.search input{width:100%;min-height:50px;padding:12px 14px 12px 44px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px var(--body)}
+.search input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.unit{position:relative;display:grid;gap:8px;align-content:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);min-height:150px}
+.uic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.uic svg{width:26px;height:26px}
+.unit h3{font-size:15px;line-height:1.25}.unit p{margin:0;color:var(--soft);font-size:12px}
+.unit .pk{position:absolute;top:12px;right:12px}
+.bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .4s}
+.results{display:grid;gap:8px}
+.res-i{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.res-i div{flex:1}.res-i b{font:700 17px var(--disp);display:block}.res-i span{color:var(--soft);font-size:14px}.res-i small{display:block;color:var(--soft);font-size:12px}
+
+/* practice & me lists */
+.plist{display:grid;gap:10px}
+.prow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);min-height:72px}
+.prow .ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.prow .ico svg{width:24px;height:24px}
+.prow div{flex:1;display:grid}.prow b{font:700 16px var(--disp)}.prow small{color:var(--soft);font-size:13px}
+.prow .go{width:20px;height:20px;color:var(--soft);flex:none}
+.review{border-radius:var(--r);padding:20px;background:linear-gradient(135deg,#16756a,#0b4b44);color:#fff;display:flex;gap:16px;align-items:center;box-shadow:var(--shadow);margin-bottom:12px}
+.review div{flex:1;display:grid;gap:4px}.review b{font:700 20px var(--disp)}.review small{color:#cfe5df}
+.review .due{flex:none;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;text-align:center;line-height:1}
+.review .due b{font-size:26px}.review .due small{font-size:11px}
+.review .cta{width:auto;padding:0 18px;min-height:44px;font-size:14px;justify-self:start}
+
+.prof{border-radius:var(--r);padding:18px;background:var(--brand);color:#fff;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.prof .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font:800 26px var(--disp)}
+.prof div{flex:1;display:grid;gap:4px}.prof b{font:700 20px var(--disp)}.prof small{color:#cfe5df}
+.prof .bar{background:rgba(255,255,255,.2)}.prof .bar i{background:var(--gold)}
+.stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:2px;box-shadow:var(--shadow)}
+.st svg{width:22px;height:22px}.st b{font:800 24px var(--disp)}.st small{color:var(--soft);font-size:12px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px}
+.col{display:grid;grid-template-rows:1fr auto auto;gap:4px;height:100%;text-align:center}
+.col .trk{background:var(--surface2);border-radius:10px;position:relative;overflow:hidden}
+.col .trk i{position:absolute;left:0;right:0;bottom:0;background:var(--brand);border-radius:10px;min-height:4px}
+.col.today .trk i{background:var(--gold)}
+.col small{font-size:11px;color:var(--soft)}.col b{font-size:12px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bdg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;display:grid;justify-items:center;gap:6px}
+.bdg .bi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.bdg .bi svg{width:24px;height:24px}
+.bdg b{font-size:13px;line-height:1.2}.bdg small{font-size:11px;color:var(--soft);line-height:1.3}
+.bdg.off{opacity:.45}.bdg.off .bi{background:var(--soft)!important}
+
+/* generic content (lessons, quizzes, etc.) */
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:14px}
+.head h2{font-size:clamp(22px,5vw,28px)}
+.back{background:var(--surface);border:1px solid var(--line);color:var(--ink);font:600 14px var(--body);cursor:pointer;min-height:40px;padding:0 14px;border-radius:99px}
+.intro{color:var(--soft);margin:0 0 16px;max-width:62ch}
+.stage{display:grid;gap:14px}
+.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,32px);min-height:280px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:var(--shadow);animation:fadeup .25s ease both}
+.hw{font-size:clamp(34px,9vw,52px);line-height:1.08;overflow-wrap:anywhere}
+.say{color:var(--clay);font-weight:600}
+.en{font-size:20px}
+.note{color:var(--soft);font-size:15px;margin:0;border-top:1px dashed var(--line);padding-top:10px}
+.tip{font-size:13px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 15px var(--body);min-height:50px;padding:10px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--brand);border-color:var(--brand);color:#fff;flex:1}
+.btn.red{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);flex:1}
+.count{margin-left:auto;font-size:13px;color:var(--soft);font-weight:600}
+.ibtn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+.ibtn svg{width:20px;height:20px;flex:none}
+.ibtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ibtn.saved{color:var(--clay);border-color:var(--clay)}.ibtn.saved svg{fill:currentColor}
+.ibtn.sm{padding:8px;min-width:44px;justify-content:center}
+.aud{display:flex;flex-wrap:wrap;gap:8px}.flip .aud{justify-content:center}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{font:600 17px var(--body);text-align:left;padding:14px 16px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.flip{cursor:pointer;text-align:center;align-items:center}
+.big{font:800 clamp(44px,12vw,72px)/1 var(--disp);color:var(--brand)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:600 14px var(--body);min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.small{font-size:13px;color:var(--soft);margin-top:20px}
+.pk{display:inline-block;font-size:11px;font-weight:700;background:var(--gold);color:var(--gold-ink);border-radius:99px;padding:3px 9px}
+.pk.ok{background:var(--ok);color:#fff}.pk.soft{background:var(--surface2);color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:0 0 14px}
+.steps li{font-size:12px;font-weight:700;text-align:center;padding:8px 4px 6px;color:var(--soft);border-top:4px solid var(--surface2)}
+.steps li.cur{color:var(--ink);border-color:var(--gold)}.steps li.done{color:var(--ok);border-color:var(--ok)}
+.what{margin:6px 0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.gram p{margin:0}.gh{font-size:clamp(22px,5vw,28px)}
+.gtab{display:grid;gap:8px;margin-top:6px}.gr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.gr b{font:700 18px var(--disp);display:block}.gr span{color:var(--soft);font-size:14px}
+.dlg{gap:10px}.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bub{display:flex;gap:10px;align-items:flex-end;background:none;border:0;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;max-width:92%}
+.bub svg{flex:none;width:38px;height:38px;border-radius:50%;background:var(--surface2)}
+.bt{background:var(--bg);border-radius:18px 18px 18px 6px;padding:10px 14px;display:grid;gap:2px;border:1px solid var(--line)}
+.bt small{color:var(--soft);font-size:11px;font-weight:700}.bt b{font:700 17px var(--disp)}.bt span{color:var(--soft);font-size:14px}
+.bub.g{align-self:flex-end;flex-direction:row-reverse}.bub.g .bt{border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--brand) 14%,var(--surface))}
+.bub.on .bt{border-color:var(--gold)}
+.teach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.tc{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.tc svg{width:min(110px,100%);height:auto;border-radius:50%;background:var(--surface2)}
+.tc b{font:700 20px var(--disp)}.tc span{color:var(--soft);font-size:13px;text-align:center}
+.tc[aria-pressed=true]{border-color:var(--gold)}
+.plans{display:grid;gap:10px}.plan{align-items:flex-start;text-align:left;padding:16px 18px}
+textarea{width:100%;font:17px/1.5 var(--body);padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+label{font-weight:700;font-size:13px;color:var(--soft)}
+.dir{display:flex;flex-wrap:wrap;gap:8px}
+.res{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.res .hw{font-size:clamp(26px,6vw,36px)}
+.hist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.hist li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hist b{font:700 17px var(--disp)}.hist span{color:var(--soft);font-size:13px;display:block}
+.inp{flex:1;min-width:180px;font:16px var(--body);padding:10px 14px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cert{position:relative;background:var(--surface);border:2px solid var(--gold);border-radius:22px;padding:clamp(24px,6vw,40px);text-align:center;display:grid;gap:8px;box-shadow:var(--shadow);background-image:radial-gradient(circle at top,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%)}
+.cert .tag{color:var(--brand);font-weight:800;letter-spacing:.06em}.cert p{margin:0}.cert h3{font-size:clamp(28px,7vw,40px);overflow-wrap:anywhere}
+.seal{justify-self:center;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-size:28px;margin-top:6px}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:min(92vw,460px);z-index:40;box-shadow:var(--shadow)}
+.listen-q{display:grid;place-items:center;gap:10px;padding:10px 0}
+.listen-q .ibtn{width:96px;height:96px;border-radius:50%;justify-content:center;background:var(--brand);color:#fff;border:0}
+.listen-q .ibtn svg{width:40px;height:40px}
+@media(min-width:620px){.units{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="brand"><span class="mark">K</span><span class="ttl" id="ttl">Koyi Hausa</span></div><span class="pill fire" title="Day streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 3 1-3 1-5 1-8z"/></svg><b id="streak">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b id="xp">0</b></span><button class="tchip" id="tch" hidden></button></header>
+<main id="app" class="view"></main>
+<nav class="tabs" role="tablist"><button role="tab" data-v="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button role="tab" data-v="learn" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg><span>Learn</span></button><button role="tab" data-v="practice" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>Practice</span></button><button role="tab" data-v="tr" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h10M8 3v2M5 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8M13 21l4-10 4 10M14.5 17h5"/></svg><span>Translate</span></button><button role="tab" data-v="me" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Me</span></button></nav>
+<script>
+{
+const U=[
+{id:"sounds",t:"Sounds & letters",d:"Every Hausa sound, with examples",w:[
+["a","a","like 'a' in father","Vowels can be short or long — long vowels are simply held a little longer.",["abinci","ah-BIN-chee"]],
+["e","e","like 'e' in bed (or 'ay' when long)","As in gobe (tomorrow).",["gobe","GOH-beh"]],
+["i","i","like 'ee' in see","As in ido (eye).",["ido","EE-doh"]],
+["o","o","like 'o' in go","As in ƙofa (door).",["ƙofa","KOH-fah"]],
+["u","u","like 'oo' in food","As in uku (three).",["uku","OO-koo"]],
+["ai","ai","like 'eye'","As in kai (head).",["kai","kai"]],
+["au","au","like 'ow' in cow","As in sauƙi (ease).",["sauƙi","SOW-kee"]],
+["ɓ","hooked b","b said while pulling air in","As in ɓera (mouse). Your throat drops slightly.",["ɓera","BEH-rah"]],
+["ɗ","hooked d","d said while pulling air in","As in ɗaki (room).",["ɗaki","DAH-kee"]],
+["ƙ","hooked k","a sharp, popped k","As in ƙafa (foot). Close your throat, then release.",["ƙafa","KAH-fah"]],
+["ts","ejective ts","a sharp popped ts/s","As in tsada (expensive).",["tsada","TSAH-dah"]],
+["'y","glottal y","a y with a catch before it","As in 'ya (daughter).",["'ya","yah"]],
+["c","c","always 'ch' as in church","As in cin abinci (eating food).",["cin abinci","chin ah-BIN-chee"]],
+["sh","sh","like 'sh' in shoe","As in shinkafa (rice).",["shinkafa","shin-KAH-fah"]],
+["f","f / p","a soft f — some say it close to p","Many speakers say fura almost like 'pura'.",["fura","FOO-rah"]],
+["r","rolled r","a trilled r, the tongue taps quickly","Hausa has a rolled r and a softer r — copy your teacher.",["rana","RAH-nah"]],
+["g","g","always hard, like 'g' in go","As in gida (house) — never like 'gem'.",["gida","GEE-dah"]],
+["j","j","like 'j' in jump","As in jiya (yesterday).",["jiya","JEE-yah"]],
+["z","z","like 'z' in zoo","As in zuwa (coming).",["zuwa","ZOO-wah"]],
+["kw","kw","k with rounded lips","As in kwana (sleep / day).",["kwana","KWAH-nah"]],
+["gw","gw","g with rounded lips","As in gwamnati (government).",["gwamnati","gwam-NAH-tee"]],
+["ky","ky","k with a little y after it","As in kyau (good / beauty).",["kyau","kyow"]]]},
+{id:"greet",t:"Greetings",d:"Morning to night, like a local",w:[
+["Sannu","Hello","SAN-noo","The all-purpose greeting."],
+["Ina kwana?","Good morning","ee-nah KWAH-nah","Literally 'how did you sleep?'"],
+["Barka da safiya","Good morning","BAR-kah dah sah-FEE-yah",""],
+["Lafiya lau","Very well / I'm fine","lah-FEE-yah low","The usual reply to most greetings."],
+["Lafiya ƙalau","Very well indeed","lah-FEE-yah KAH-low",""],
+["Ina wuni?","Good afternoon","ee-nah WOO-nee","Literally 'how is the day?'"],
+["Ina yini?","Good afternoon (another way)","ee-nah YEE-nee","Same meaning as Ina wuni?"],
+["Barka da rana","Good afternoon","BAR-kah dah RAH-nah",""],
+["Barka da yamma","Good evening","BAR-kah dah YAM-mah",""],
+["Ina gajiya?","How's the tiredness?","ee-nah gah-JEE-yah","Said to someone after work or a journey."],
+["Ba gajiya","No tiredness","bah gah-JEE-yah","The polite reply to Ina gajiya?"],
+["Yaya gida?","How is home / the family?","YAH-yah GEE-dah",""],
+["Yaya iyali?","How is the family?","YAH-yah ee-YAH-lee",""],
+["Yaya jiki?","How are you feeling?","YAH-yah JEE-kee","Ask someone who has been unwell."],
+["Da sauƙi","A little better","dah SOW-kee","The reply to Yaya jiki?"],
+["Yaya aiki?","How is work?","YAH-yah AI-kee",""],
+["Ina labari?","What's the news?","ee-nah lah-BAH-ree",""],
+["Labari sai alheri","Only good news","lah-BAH-ree sigh al-HEH-ree","The usual reply to Ina labari?"],
+["Sannu da aiki","Well done (to someone working)","SAN-noo dah AI-kee",""],
+["Sannu da hutawa","Greetings (to someone resting)","SAN-noo dah hoo-TAH-wah",""],
+["Barka da zuwa","Welcome","BAR-kah dah ZOO-wah","Literally 'blessings on coming'."],
+["Sannu da zuwa","Welcome (to someone arriving)","SAN-noo dah ZOO-wah",""],
+["Barka da dawowa","Welcome back","BAR-kah dah dah-WOH-wah",""],
+["Na gode","Thank you","nah GOH-deh","Add sosai for 'thank you very much'."],
+["Mun gode","We thank you","moon GOH-deh",""],
+["Ka gaishe da gida","Greet your family for me (to a man)","kah GAI-sheh dah GEE-dah","Reply: Za su ji (They will hear)."],
+["Sai anjima","See you later","sigh an-JEE-mah",""],
+["Sai gobe","See you tomorrow","sigh GOH-beh",""],
+["Sai wata rana","See you another day","sigh WAH-tah RAH-nah",""],
+["Sai da safe","Good night (see you in the morning)","sigh dah SAH-feh",""],
+["Mu kwana lafiya","Good night (let's sleep well)","moo KWAH-nah lah-FEE-yah",""],
+["Allah ya tashe mu lafiya","May God wake us well","AL-lah yah TAH-sheh moo lah-FEE-yah","A common night-time blessing."]]},
+{id:"basic",t:"Everyday phrases",d:"The 40 phrases you'll use most",w:[
+["Ee","Yes","eh",""],
+["A'a","No","ah-ah","With a little catch in the middle."],
+["To","Okay","toh","You'll hear this all day."],
+["Yauwa","Good / Great","YOW-wah","Shows you agree or are pleased."],
+["Don Allah","Please","don AL-lah","Literally 'for God's sake', but polite."],
+["Na gode sosai","Thank you very much","nah GOH-deh SOH-sai",""],
+["Babu komai","You're welcome / It's nothing","BAH-boo KOH-mai",""],
+["Babu matsala","No problem","BAH-boo mat-SAH-lah",""],
+["Yi haƙuri","Sorry / Be patient","yee hah-KOO-ree",""],
+["Ba laifi","It's okay / No harm done","bah LAI-fee",""],
+["Gafara dai","Excuse me","gah-FAH-rah dai","To pass someone or get attention."],
+["Ina sunanka?","What is your name? (to a man)","ee-nah soo-NAN-kah","To a woman: Ina sunanki?"],
+["Sunana Musa","My name is Musa","soo-NAH-nah MOO-sah","Swap in your own name."],
+["Daga ina kake?","Where are you from? (to a man)","DAH-gah ee-nah KAH-keh","To a woman: Daga ina kike?"],
+["Kana jin Turanci?","Do you speak English? (to a man)","KAH-nah jin too-RAN-chee","To a woman: Kina jin Turanci?"],
+["Ina jin Hausa kaɗan","I speak a little Hausa","ee-nah jin HOW-sah kah-DAN",""],
+["Ban gane ba","I don't understand","ban GAH-neh bah",""],
+["Na gane","I understand","nah GAH-neh",""],
+["A hankali","Slowly, please","ah han-KAH-lee",""],
+["Sake faɗa","Say it again","SAH-keh FAH-dah",""],
+["Me ake kira wannan da Hausa?","What is this called in Hausa?","meh AH-keh KEE-rah WAN-nan dah HOW-sah",""],
+["Me kake nufi?","What do you mean? (to a man)","meh KAH-keh NOO-fee",""],
+["Ban sani ba","I don't know","ban SAH-nee bah",""],
+["Na sani","I know","nah SAH-nee",""],
+["Haka ne","That's right","HAH-kah neh",""],
+["Ba haka ba ne","That's not so","bah HAH-kah bah neh",""],
+["Gaskiya ne","It's true","gas-KEE-yah neh",""],
+["Wataƙila","Maybe","wah-tah-KEE-lah",""],
+["Tabbas","Definitely","TAB-bas",""],
+["Jira kaɗan","Wait a little","JEE-rah kah-DAN",""],
+["Zo nan","Come here","zoh nan",""],
+["Mu tafi","Let's go","moo TAH-fee",""],
+["Ina zuwa","I'm coming","ee-nah ZOO-wah",""],
+["Taimake ni","Help me","tai-MAH-keh nee",""],
+["Me ya faru?","What happened?","meh yah FAH-roo",""],
+["Insha Allah","God willing","in-SHAH AL-lah","Used whenever you talk about future plans."],
+["Masha Allah","Wonderful! (God has willed it)","MAH-shah AL-lah","Said when admiring something."],
+["Allah ya kiyaye","May God protect / God forbid","AL-lah yah kee-YAH-yeh",""],
+["Ashe!","Oh really!","AH-sheh","Shows surprise."],
+["Madalla","Excellent / Well done","mah-DAL-lah",""]]},
+{id:"num",t:"Numbers",d:"Count from 1 to 100",w:[
+["Ɗaya","One","DAH-yah",""],["Biyu","Two","BEE-yoo",""],["Uku","Three","OO-koo",""],["Huɗu","Four","HOO-doo",""],
+["Biyar","Five","bee-YAR",""],["Shida","Six","SHEE-dah",""],["Bakwai","Seven","bak-WAI",""],["Takwas","Eight","tak-WAS",""],
+["Tara","Nine","TAH-rah",""],["Goma","Ten","GOH-mah",""],["Ashirin","Twenty","ah-SHEE-rin",""],["Ɗari","One hundred","DAH-ree",""]]},
+{id:"fam",t:"Family",d:"People close to you",w:[
+["Uba","Father","OO-bah","Also commonly: Baba."],["Uwa","Mother","OO-wah","Also commonly: Mama or Inna."],
+["Ɗan'uwa","Brother / relative","dan-OO-wah",""],["'Yar'uwa","Sister / female relative","yar-OO-wah",""],
+["Yaro","Boy","YAH-roh",""],["Yarinya","Girl","yah-RIN-yah",""],
+["Miji","Husband","MEE-jee",""],["Mata","Wife / women","MAH-tah",""],["Aboki","Friend","ah-BOH-kee","For a female friend: ƙawa."]]},
+{id:"food",t:"Food & drink",d:"Staples, snacks and drinks",w:[
+["Abinci","Food","ah-BIN-chee",""],["Ruwa","Water","ROO-wah",""],["Shinkafa","Rice","shin-KAH-fah",""],["Doya","Yam","DOH-yah",""],
+["Wake","Beans","WAH-keh",""],["Masara","Maize / corn","mah-SAH-rah",""],["Gero","Millet","GEH-roh",""],["Dawa","Sorghum (guinea corn)","DAH-wah",""],
+["Gyaɗa","Groundnut / peanut","GYAH-dah",""],["Nama","Meat","NAH-mah",""],["Kaza","Chicken","KAH-zah",""],["Naman shanu","Beef","NAH-man SHAH-noo","Literally 'meat of cattle'."],
+["Naman akuya","Goat meat","NAH-man ah-KOO-yah",""],["Kifi","Fish","KEE-fee",""],["Kwai","Egg","kwai",""],["Burodi","Bread","boo-ROH-dee",""],
+["Madara","Milk","mah-DAH-rah",""],["Nono","Fresh (sour) milk","NOH-noh","Often drunk with fura."],["Shayi","Tea","SHAH-yee",""],["Sukari","Sugar","soo-KAH-ree",""],
+["Gishiri","Salt","gee-SHEE-ree",""],["Mai","Oil","mai",""],["Barkono","Pepper (spice)","bar-KOH-noh",""],["Miya","Soup / stew","MEE-yah",""],
+["Tuwo","Tuwo (soft swallow)","TOO-woh","Usually tuwon shinkafa or tuwon masara."],["Fura","Millet balls","FOO-rah",""],["Kunu","Kunu (grain drink)","KOO-noo",""],["Koko","Pap (grain porridge)","KOH-koh",""],
+["Ƙosai","Bean cakes (akara)","KOH-sai",""],["Masa","Rice cakes","MAH-sah",""],["Tsire","Suya","TSEE-reh",""],["Kilishi","Dried spicy meat","kee-LEE-shee",""],["Zuma","Honey","ZOO-mah",""]]},
+{id:"mkt",t:"At the market",d:"Ask prices and bargain",w:[
+["Kasuwa","Market","kah-SOO-wah",""],["Nawa ne?","How much is it?","NAH-wah neh",""],["Nawa ne wannan?","How much is this?","NAH-wah neh WAN-nan",""],
+["Na ƙarshe nawa?","What's your last price?","nah KAR-sheh NAH-wah","The key bargaining question."],["Ya yi tsada","It's too expensive","yah yee TSAH-dah",""],
+["Ka rage min","Reduce the price for me (to a man)","kah RAH-geh min","To a woman: Ki rage min."],["Ka ƙara min","Add a little more for me (to a man)","kah KAH-rah min","Asking for a small extra is normal."],
+["Akwai…?","Do you have…? / Is there…?","AK-wai",""],["Babu","There isn't any","BAH-boo",""],["Ina son wannan","I want this","ee-nah son WAN-nan",""],
+["Ba na so","I don't want it","bah nah soh",""],["Kawo","Bring it","KAH-woh",""],["Ga kuɗi","Here's the money","gah KOO-dee",""],["Canji","Change (money back)","CHAN-jee",""],
+["Ka ba ni canji","Give me my change (to a man)","kah bah nee CHAN-jee",""],["Arha","Cheap","AR-hah",""],["Mudu","Measuring bowl (for grain)","MOO-doo",""],
+["Kilo ɗaya","One kilo","KEE-loh DAH-yah",""],["Leda","Plastic bag","LEH-dah",""],["Mai sayarwa","Seller","mai sah-YAR-wah",""],
+["Zan saya","I'll buy it","zan SAH-yah",""],["Zan dawo","I'll come back","zan DAH-woh","A polite way to walk away."]]},
+{id:"veg",t:"Fruits & vegetables",d:"From the market stalls",w:[
+["Lemu","Orange","LEH-moo",""],["Ayaba","Banana","ah-YAH-bah",""],["Mangwaro","Mango","man-GWAH-roh",""],["Gwanda","Pawpaw (papaya)","GWAN-dah",""],
+["Abarba","Pineapple","ah-BAR-bah",""],["Kankana","Watermelon","kan-KAH-nah",""],["Gwaiba","Guava","GWAI-bah",""],["Kwakwa","Coconut","KWAH-kwah",""],
+["Dabino","Dates","dah-BEE-noh",""],["Tumatir","Tomato","too-MAH-tir",""],["Albasa","Onion","al-BAH-sah",""],["Tattasai","Red bell pepper","tat-TAH-sai",""],
+["Attaruhu","Scotch bonnet (hot pepper)","at-tah-ROO-hoo",""],["Kabeji","Cabbage","kah-BEH-jee",""],["Karas","Carrot","KAH-ras",""],["Dankali","Sweet potato","dan-KAH-lee",""],
+["Alayyahu","Leafy greens (spinach)","ah-lay-YAH-hoo",""],["Kubewa","Okra","koo-BEH-wah",""],["Tafarnuwa","Garlic","tah-far-NOO-wah",""],["Citta","Ginger","CHIT-tah",""],["Kokwamba","Cucumber","koh-KWAM-bah",""]]},
+{id:"cook",t:"Cooking & eating",d:"In the kitchen and at the table",w:[
+["Girki","Cooking","GIR-kee",""],["Dafa","Cook / boil","DAH-fah",""],["Soya","Fry","SOH-yah",""],["Gasa","Roast / grill","GAH-sah",""],
+["Yanka","Cut / slice","YAN-kah",""],["Tukunya","Cooking pot","too-KOON-yah",""],["Murhu","Stove / fireplace","MOOR-hoo",""],["Wuƙa","Knife","WOO-kah",""],
+["Cokali","Spoon","choh-KAH-lee",""],["Faranti","Plate","fah-RAN-tee",""],["Kofi","Cup","KOH-fee",""],["Wanke hannu","Wash your hands","WAN-keh HAN-noo",""],
+["Bismillah","Please, help yourself","bis-MIL-lah","Said before eating, and to invite others to eat."],["Ina jin yunwa","I'm hungry","ee-nah jin YOON-wah",""],["Ina jin ƙishirwa","I'm thirsty","ee-nah jin kee-SHIR-wah",""],
+["Ƙara min","Give me more","KAH-rah min",""],["Na ƙoshi","I'm full","nah KOH-shee",""],["Abincin ya yi daɗi","The food was tasty","ah-BIN-chin yah yee DAH-dee",""]]},
+{id:"col",t:"Colours",d:"Every colour, and how to make them stronger",w:[
+["Launi","Colour","LOW-nee",""],["Wane launi ne?","What colour is it?","WAH-neh LOW-nee neh",""],
+["Ja","Red","jah",""],["Fari","White","FAH-ree","Feminine: fara."],["Baƙi","Black","BAH-kee","Feminine: baƙa. Not the same as baki (mouth)!"],
+["Kore","Green","KOH-reh","Feminine: koriya."],["Shuɗi","Blue","SHOO-dee","Feminine: shuɗiya."],["Ruwan bula","Deep blue (indigo)","ROO-wan BOO-lah","From the famous indigo dye."],
+["Rawaya","Yellow","rah-WAH-yah",""],["Ruwan lemu","Orange (colour)","ROO-wan LEH-moo","Literally 'orange-coloured'."],["Ruwan ƙasa","Brown","ROO-wan KAH-sah","Literally 'colour of the soil'."],
+["Ruwan hoda","Pink","ROO-wan HOH-dah",""],["Shunayya","Purple","shoo-NAY-yah",""],["Toka-toka","Grey","TOH-kah TOH-kah","From toka (ash)."],
+["Ruwan zinari","Gold (colour)","ROO-wan zee-NAH-ree",""],["Azurfa","Silver","ah-ZOOR-fah",""],["Mai duhu","Dark","mai DOO-hoo","Shuɗi mai duhu — dark blue."],
+["Mai haske","Light / bright","mai HAS-keh",""],["Ja wur","Bright red","jah woor","Hausa has special words that make a colour stronger."],
+["Fari fat","Pure white","FAH-ree fat",""],["Baƙi ƙirin","Jet black","BAH-kee KEE-rin",""],["Ina son launin ja","I like the colour red","ee-nah son LOW-nin jah",""]]},
+{id:"body",t:"The body",d:"Head to toe",w:[
+["Kai","Head","kai",""],["Gashi","Hair","GAH-shee",""],["Fuska","Face","FOOS-kah",""],["Goshi","Forehead","GOH-shee",""],
+["Ido","Eye","EE-doh","Plural: idanu."],["Gira","Eyebrow","GEE-rah",""],["Kunne","Ear","KOON-neh",""],["Hanci","Nose","HAN-chee",""],
+["Kunci","Cheek","KOON-chee",""],["Baki","Mouth","BAH-kee","Different from baƙi (black)!"],["Leɓe","Lip","LEH-beh",""],["Haƙori","Tooth","hah-KOH-ree",""],
+["Harshe","Tongue","HAR-sheh","Also means 'language'."],["Gemu","Beard","GEH-moo",""],["Wuya","Neck","WOO-yah",""],["Kafaɗa","Shoulder","kah-FAH-dah",""],
+["Ƙirji","Chest","KIR-jee",""],["Ciki","Stomach / belly","CHEE-kee",""],["Baya","Back","BAH-yah",""],["Ƙugu","Waist / hip","KOO-goo",""],
+["Hannu","Hand / arm","HAN-noo",""],["Tafin hannu","Palm","TAH-fin HAN-noo",""],["Yatsa","Finger / toe","YAT-sah",""],["Farce","Nail","FAR-cheh",""],
+["Cinya","Thigh","CHIN-yah",""],["Gwiwa","Knee","GWEE-wah",""],["Ƙafa","Foot / leg","KAH-fah",""],["Diddige","Heel","did-DEE-geh",""],
+["Fata","Skin","FAH-tah",""],["Ƙashi","Bone","KAH-shee",""],["Jini","Blood","JEE-nee",""],["Zuciya","Heart","zoo-CHEE-yah",""],["Huhu","Lungs","HOO-hoo",""]]},
+{id:"days",t:"Days & time",d:"Today, tomorrow and the week",w:[
+["Yau","Today","yow",""],["Gobe","Tomorrow","GOH-beh",""],["Jiya","Yesterday","JEE-yah",""],["Yanzu","Now","YAN-zoo",""],
+["Litinin","Monday","lee-tee-NIN",""],["Talata","Tuesday","tah-LAH-tah",""],["Laraba","Wednesday","LAH-rah-bah",""],
+["Alhamis","Thursday","al-HAH-mis",""],["Juma'a","Friday","JOO-mah-ah","The day of the main weekly prayer."],["Asabar","Saturday","AH-sah-bar",""],["Lahadi","Sunday","LAH-hah-dee",""]]},
+{id:"dir",t:"Directions",d:"Find your way anywhere",w:[
+["Dama","Right","DAH-mah",""],["Hagu","Left","HAH-goo",""],["Ka juya dama","Turn right (to a man)","kah JOO-yah DAH-mah","To a woman: Ki juya dama."],
+["Ka juya hagu","Turn left (to a man)","kah JOO-yah HAH-goo",""],["Miƙe gaba","Go straight ahead","MEE-keh GAH-bah",""],["Gaba","Front / ahead","GAH-bah",""],
+["Baya","Behind / back","BAH-yah",""],["Sama","Up / above","SAH-mah",""],["Ƙasa","Down / below","KAH-sah","Also means 'ground' and 'country'."],
+["Nan","Here","nan",""],["Can","There","chan","Remember: c sounds like 'ch'."],["Kusa","Near","KOO-sah",""],["Nisa","Far","NEE-sah",""],
+["Ya yi nisa?","Is it far?","yah yee NEE-sah",""],["Ba nisa","It's not far","bah NEE-sah",""],
+["Arewa","North","ah-REH-wah","Arewa is also the name for the whole North."],["Kudu","South","KOO-doo",""],["Gabas","East","GAH-bas",""],["Yamma","West","YAM-mah","Also means 'evening'."],
+["Hanya","Road / way","HAN-yah",""],["Titi","Street","TEE-tee",""],["Mahaɗar hanya","Junction / crossroads","mah-HAH-dar HAN-yah",""],["Gada","Bridge","GAH-dah",""],
+["Unguwa","Neighbourhood / area","oon-GOO-wah",""],["Ina kasuwa take?","Where is the market?","EE-nah kah-SOO-wah TAH-keh",""],
+["Ka nuna min hanya","Show me the way (to a man)","kah NOO-nah min HAN-yah",""],["Bi wannan hanya","Follow this road","bee WAN-nan HAN-yah",""],
+["Ka wuce kasuwa","Go past the market (to a man)","kah WOO-cheh kah-SOO-wah",""],["Har zuwa banki","As far as the bank","har ZOO-wah BAN-kee",""],
+["Bayan masallaci","Behind the mosque","BAH-yan mah-sal-LAH-chee",""],["Gaban banki","In front of the bank","GAH-ban BAN-kee",""],
+["Ina ban ɗaki?","Where is the toilet?","ee-nah ban DAH-kee",""],["Na ɓace","I'm lost","nah BAH-cheh",""]]},
+{id:"c1",pack:"clinic",t:"Meeting the patient",d:"Welcome, calm and settle them",w:[
+["Sannu da zuwa","Welcome (to the clinic)","SAN-noo dah ZOO-wah","Said to someone who has just arrived."],
+["Yaya jiki?","How are you feeling?","YAH-yah JEE-kee","Literally 'how is the body?' The usual way to ask a sick person."],
+["Da sauƙi","A little better","dah SOW-kee","A common reply to Yaya jiki?"],
+["Me ke damunka?","What is troubling you? (to a man)","meh keh dah-MOON-kah","To a woman: Me ke damunki?"],
+["Shekarunka nawa?","How old are you? (to a man)","sheh-kah-ROON-kah NAH-wah","To a woman: Shekarunki nawa?"],
+["Zauna a nan","Sit here","ZOW-nah ah nan",""],
+["Jira kaɗan","Wait a little","JEE-rah kah-DAN",""],
+["Likita zai gan ka yanzu","The doctor will see you now (to a man)","lee-KEE-tah zai GAN kah YAN-zoo","To a woman: Likita zai gan ki yanzu."],
+["Zan taimake ka","I will help you (to a man)","zan tai-MAH-keh kah","To a woman: Zan taimake ki."],
+["Kada ka ji tsoro","Don't be afraid (to a man)","KAH-dah kah jee TSOH-roh","To a woman: Kada ki ji tsoro."]]},
+{id:"c2",pack:"clinic",t:"Symptoms & pain",d:"Find out what's wrong",w:[
+["Ina kake jin ciwo?","Where do you feel pain? (to a man)","ee-nah KAH-keh jin CHEE-woh","To a woman: Ina kike jin ciwo?"],
+["Nuna min wurin","Show me the place","NOO-nah min WOO-rin",""],
+["Tun yaushe?","Since when?","toon YOW-sheh","Ask how long the problem has lasted."],
+["Kana da zazzaɓi?","Do you have a fever? (to a man)","KAH-nah dah zaz-ZAH-bee","To a woman: Kina da zazzaɓi?"],
+["Ciwon kai","Headache","CHEE-won kai","Literally 'pain of the head'."],
+["Ciwon ciki","Stomach ache","CHEE-won CHEE-kee",""],
+["Ciwon haƙori","Toothache","CHEE-won hah-KOH-ree",""],
+["Tari","Cough","TAH-ree",""],
+["Mura","Cold / catarrh","MOO-rah",""],
+["Amai","Vomiting","ah-MAI",""],
+["Gudawa","Diarrhoea","goo-DAH-wah",""],
+["Jiri","Dizziness","JEE-ree",""],
+["Numfashi","Breathing / breath","noom-FAH-shee",""],
+["Jini","Blood","JEE-nee",""]]},
+{id:"c3",pack:"clinic",t:"Examination",d:"Instructions during a check-up",w:[
+["Ka kwanta","Lie down (to a man)","kah KWAN-tah","To a woman: Ki kwanta."],
+["Ka tashi zaune","Sit up (to a man)","kah TAH-shee ZOW-neh","To a woman: Ki tashi zaune."],
+["Buɗe baki","Open your mouth","BOO-deh BAH-kee",""],
+["Ja numfashi","Breathe in","jah noom-FAH-shee",""],
+["Fitar da numfashi","Breathe out","fee-TAR dah noom-FAH-shee",""],
+["Miƙa hannunka","Stretch out your arm (to a man)","MEE-kah han-NOON-kah","To a woman: Miƙa hannunki."],
+["Kada ka motsa","Don't move (to a man)","KAH-dah kah MOT-sah","To a woman: Kada ki motsa."],
+["Zan auna zafin jikinka","I'll check your temperature (to a man)","zan OW-nah ZAH-fin jee-KIN-kah","Zafin jiki means body heat. To a woman: jikinki."],
+["Zan auna hawan jininka","I'll check your blood pressure (to a man)","zan OW-nah HAH-wan jee-NIN-kah","Hawan jini is also the everyday word for high blood pressure."],
+["Za a yi maka allura","You will get an injection (to a man)","zah ah yee MAH-kah al-LOO-rah","To a woman: Za a yi miki allura."],
+["Za ka ji zafi kaɗan","You'll feel a little pain (to a man)","zah kah jee ZAH-fee kah-DAN","To a woman: Za ki ji zafi kaɗan."],
+["Ya ƙare","It's finished / all done","yah KAH-reh",""]]},
+{id:"c4",pack:"clinic",t:"Taking a history",d:"Medicines, conditions, pregnancy",w:[
+["Kana shan wani magani?","Are you taking any medicine? (to a man)","KAH-nah shan WAH-nee mah-GAH-nee","To a woman: Kina shan wani magani?"],
+["Kana da wata cuta?","Do you have any illness? (to a man)","KAH-nah dah WAH-tah CHOO-tah","To a woman: Kina da wata cuta?"],
+["Akwai maganin da ba ya karɓar ka?","Is there a medicine that doesn't agree with you? (to a man)","AK-wai mah-GAH-nin dah bah yah kar-BAR kah","A common way to ask about drug allergies. To a woman: karɓar ki."],
+["Kina da ciki?","Are you pregnant? (to a woman)","KEE-nah dah CHEE-kee",""],
+["Watanni nawa?","How many months?","wah-TAN-nee NAH-wah",""],
+["Ka ci abinci yau?","Have you eaten today? (to a man)","kah chee ah-BIN-chee yow","To a woman: Kin ci abinci yau?"],
+["Kana yin fitsari da kyau?","Are you passing urine well? (to a man)","KAH-nah yin fit-SAH-ree dah kyow","To a woman: Kina yin fitsari da kyau?"],
+["Ka yi bayan gida?","Have you passed stool? (to a man)","kah yee BAH-yan GEE-dah","Bayan gida is the polite word. To a woman: Kin yi bayan gida?"],
+["Akwai wanda ke da irin wannan ciwo a gidanku?","Does anyone at home have the same illness?","AK-wai WAN-dah keh dah ee-RIN WAN-nan CHEE-woh ah gee-DAN-koo",""]]},
+{id:"c5",pack:"clinic",t:"Medicines & follow-up",d:"Doses, advice and goodbyes",w:[
+["Magani","Medicine","mah-GAH-nee",""],
+["Sha maganin nan sau uku a rana","Take this medicine three times a day","shah mah-GAH-nin nan sow OO-koo ah RAH-nah",""],
+["Sau biyu a rana","Twice a day","sow BEE-yoo ah RAH-nah",""],
+["Kafin abinci","Before food","KAH-fin ah-BIN-chee",""],
+["Bayan abinci","After food","BAH-yan ah-BIN-chee",""],
+["Kada ka daina shan magani","Don't stop taking the medicine (to a man)","KAH-dah kah DAI-nah shan mah-GAH-nee","To a woman: Kada ki daina shan magani."],
+["Ka sha ruwa da yawa","Drink plenty of water (to a man)","kah shah ROO-wah dah YAH-wah","To a woman: Ki sha ruwa da yawa."],
+["Ka huta","Rest (to a man)","kah HOO-tah","To a woman: Ki huta."],
+["Ka dawo gobe","Come back tomorrow (to a man)","kah DAH-woh GOH-beh","To a woman: Ki dawo gobe."],
+["Ka dawo bayan kwana uku","Come back after three days (to a man)","kah DAH-woh BAH-yan KWAH-nah OO-koo",""],
+["Allah ya sawwaƙe","May God make it easy for you","AL-lah yah saw-WAH-keh","A kind wish for someone who is sick."],
+["Allah ya ba da lafiya","May God grant healing","AL-lah yah bah dah lah-FEE-yah","Very common and warmly received."]]},
+{id:"c6",pack:"clinic",t:"Mother & child",d:"Antenatal, birth and babies",w:[
+["Awo","Antenatal check-up","AH-woh","Literally 'weighing'. Zuwa awo = going for antenatal."],
+["Ki zo awo kowane wata","Come for antenatal every month","kee zoh AH-woh koh-WAH-neh WAH-tah",""],
+["Naƙuda","Labour pains","nah-KOO-dah",""],
+["Haihuwa","Childbirth","hai-HOO-wah",""],
+["Jariri","Newborn baby","jah-REE-ree",""],
+["Shayarwa","Breastfeeding","shah-YAR-wah",""],
+["Kina shayar da shi?","Are you breastfeeding him?","KEE-nah shah-YAR dah shee","For a baby girl: Kina shayar da ita?"],
+["Rigakafi","Vaccination / immunisation","ree-gah-KAH-fee","Literally 'prevention'."],
+["Shekarunsa nawa?","How old is he (the child)?","sheh-kah-ROON-sah NAH-wah","For a girl: Shekarunta nawa?"]]},
+{id:"k1",pack:"corper",t:"Arrival & camp",d:"Your first days up North",w:[
+["Ni ɗan bautar ƙasa ne","I am a corps member (man)","nee dan bow-TAR KAH-sah neh","A woman says: Ni 'yar bautar ƙasa ce."],
+["Na zo daga Legas","I came from Lagos","nah zoh DAH-gah LEH-gas","Legas is Lagos in Hausa. Swap in your own state."],
+["Ni sabon zuwa ne","I'm new here (man)","nee SAH-bon ZOO-wah neh","A woman says: Ni sabuwar zuwa ce."],
+["Kana jin Turanci?","Do you speak English? (to a man)","KAH-nah jin too-RAN-chee","To a woman: Kina jin Turanci?"],
+["A hankali","Slowly, please","ah han-KAH-lee","Say it when people speak too fast."],
+["Sake faɗa","Say it again","SAH-keh FAH-dah",""],
+["Me ake kira wannan da Hausa?","What is this called in Hausa?","meh AH-keh KEE-rah WAN-nan dah HOW-sah","The best question for learning fast."]]},
+{id:"k2",pack:"corper",t:"Transport",d:"Parks, bikes and keke",w:[
+["Ina tashar mota?","Where is the motor park?","ee-nah TAH-shar MOH-tah",""],
+["Nawa ne zuwa Jimeta?","How much to go to Jimeta?","NAH-wah neh ZOO-wah jee-MEH-tah","Swap in any place name."],
+["Ka rage min","Reduce the price for me (to a man)","kah RAH-geh min","To a woman: Ki rage min."],
+["Achaɓa","Motorcycle taxi","ah-CHAH-bah",""],
+["Keke napep","Tricycle (keke)","KEH-keh nah-PEP",""],
+["Ka kai ni kasuwa","Take me to the market (to a man)","kah kai nee kah-SOO-wah",""],
+["Ka tsaya nan","Stop here (to a man)","kah TSAH-yah nan",""],
+["Ka yi a hankali","Go slowly / carefully (to a man)","kah yee ah han-KAH-lee","Useful on an achaɓa!"],
+["Mu tafi","Let's go","moo TAH-fee",""]]},
+{id:"k3",pack:"corper",t:"Market & food",d:"Buy, bargain and eat well",w:[
+["Nawa ne wannan?","How much is this?","NAH-wah neh WAN-nan",""],
+["Na ƙarshe nawa?","What's your last price?","nah KAR-sheh NAH-wah","The key bargaining question."],
+["Ina son wannan","I want this","ee-nah son WAN-nan",""],
+["Ba na so","I don't want it","bah nah soh",""],
+["Kawo","Bring it","KAH-woh",""],
+["Tuwo","Tuwo (soft swallow)","TOO-woh","Usually tuwon shinkafa or tuwon masara."],
+["Miyan kuka","Baobab-leaf soup","MEE-yan KOO-kah",""],
+["Fura da nono","Millet balls with fresh milk","FOO-rah dah NOH-noh",""],
+["Tsire","Northern suya","TSEE-reh",""],
+["Yana da daɗi","It's delicious","YAH-nah dah DAH-dee",""]]},
+{id:"k4",pack:"corper",t:"At your workplace",d:"School, office and colleagues",w:[
+["Barka da aiki","Well done at work","BAR-kah dah AI-kee","A greeting to anyone you see working."],
+["Yaya aiki?","How is work?","YAH-yah AI-kee","Reply: Aiki na gode (work is fine, thanks)."],
+["Ina ofishin shugaba?","Where is the head's office?","ee-nah oh-FEE-shin SHOO-gah-bah",""],
+["Malam","Mr / teacher (to a man)","MAH-lam","A respectful title."],
+["Malama","Mrs / teacher (to a woman)","mah-LAH-mah",""],
+["Ina koyarwa a makaranta","I teach at a school","ee-nah koh-YAR-wah ah mah-kah-RAN-tah",""],
+["Ku zauna","Sit down (to a group)","koo ZOW-nah",""],
+["Ku yi shiru","Be quiet (to a group)","koo yee SHEE-roo",""],
+["Gobe zan zo da wuri","Tomorrow I'll come early","GOH-beh zan zoh dah WOO-ree",""]]},
+{id:"k5",pack:"corper",t:"Home & neighbours",d:"Rent, light and water",w:[
+["Ina neman gida","I'm looking for a house","ee-nah NEH-man GEE-dah",""],
+["Nawa ne kuɗin haya?","How much is the rent?","NAH-wah neh koo-DIN HAH-yah",""],
+["Mai gida","Landlord / head of the house","mai GEE-dah",""],
+["Maƙwabci","Neighbour","mak-WAB-chee",""],
+["Babu wuta","There's no electricity","BAH-boo WOO-tah","Wuta means fire, and also power or light."],
+["Babu ruwa","There's no water","BAH-boo ROO-wah",""]]},
+{id:"k6",pack:"corper",t:"Safety & emergencies",d:"Get help fast",w:[
+["Taimako!","Help!","tai-MAH-koh",""],
+["Ba ni da lafiya","I'm not well","bah nee dah lah-FEE-yah",""],
+["Ina asibiti?","Where is the hospital?","ee-nah ah-see-BEE-tee",""],
+["Kira likita","Call a doctor","KEE-rah lee-KEE-tah",""],
+["Ina ofishin 'yan sanda?","Where is the police station?","ee-nah oh-FEE-shin yan SAN-dah",""],
+["Ka bar ni","Leave me alone (to a man)","kah BAR nee","To a woman: Ki bar ni."],
+["Hattara","Be careful / watch out","hat-TAH-rah",""]]},
+{id:"k7",pack:"corper",t:"Friends & respect",d:"Fit in and make friends",w:[
+["Na ji daɗin haɗuwa da kai","Pleased to meet you (to a man)","nah jee dah-DIN hah-DOO-wah dah kai","To a woman: … da ke."],
+["Abokina","My friend (male)","ah-BOH-kee-nah","For a female friend: ƙawata."],
+["Ranka ya daɗe","Long may you live (a respectful 'sir')","RAN-kah yah DAH-deh","Used to show deep respect to a man. To a woman: Ranki ya daɗe."],
+["Alhaji","Respectful title for an older man","al-HAH-jee",""],
+["Hajiya","Respectful title for an older woman","HAH-jee-yah",""],
+["Ka gafarta min","Excuse me / forgive me (to a man)","kah gah-FAR-tah min","To a woman: Ki gafarta min."],
+["Hannun dama","Right hand","HAN-noon DAH-mah","Give and receive things with your right hand — it's polite."],
+["Madalla","Excellent / well done","mah-DAL-lah",""],
+["Sai wata rana","See you another day","sigh WAH-tah RAH-nah",""]]}
+];
+const G="Amina";/* girl teacher's name — placeholder until the real name is given */
+const DAYS=[
+{t:"Hello! Meet Hausa",
+g:{h:"How Hausa sounds",p:["Hausa uses the English alphabet plus a few special letters: ɓ, ɗ, ƙ and 'y. The letter c is always said 'ch', as in church.","Every letter is pronounced. Vowels sound like a in father, e in bed, i in machine, o in go and u in rule.","Hausa also uses tones (high and low pitch), but they are not written. Listen to your teacher and copy the melody."],
+t:[["ɓera","mouse","BEH-rah"],["ɗaki","room","DAH-kee"],["ƙafa","foot","KAH-fah"],["'ya","daughter","yah"]]},
+w:[["Sannu","Hello","SAN-noo","The all-purpose greeting."],["Ee","Yes","eh",""],["A'a","No","ah-ah","With a little catch in the middle."],["To","Okay","toh","You'll hear this all day."],["Yauwa","Good / Great","YOW-wah",""],["Na gode","Thank you","nah GOH-deh",""],["Maraba","Welcome","mah-rah-BAH",""],["Sannu da zuwa","Welcome (to someone arriving)","SAN-noo dah ZOO-wah",""],["Sai anjima","See you later","sigh an-JEE-mah",""],["Sai gobe","See you tomorrow","sigh GOH-beh",""]],
+d:[["b","Sannu!","Hello!"],["g","Sannu! Maraba.","Hello! Welcome."],["b","Na gode.","Thank you."],["g","To, sai anjima.","Okay, see you later."],["b","Yauwa, sai anjima!","Great, see you later!"]]},
+
+{t:"Greetings all day",
+g:{h:"Greetings come in chains",p:["Hausa speakers greet with several questions in a row before talking business. Skipping greetings can seem rude.","The answer is almost always Lafiya (fine), even on a hard day.","Morning: Ina kwana? Afternoon: Ina wuni? After work: Ina gajiya? — reply Ba gajiya."],
+t:[["Ina kwana?","Good morning","ee-nah KWAH-nah"],["Ina wuni?","Good afternoon","ee-nah WOO-nee"],["Lafiya lau","Very well","lah-FEE-yah low"]]},
+w:[["Ina kwana?","Good morning","ee-nah KWAH-nah","Literally 'how did you sleep?'"],["Lafiya lau","Very well","lah-FEE-yah low",""],["Barka da safiya","Good morning","BAR-kah dah sah-FEE-yah","Another common morning greeting."],["Ina wuni?","Good afternoon","ee-nah WOO-nee","Literally 'how is the day?'"],["Barka da yamma","Good evening","BAR-kah dah YAM-mah",""],["Ina gajiya?","How's the tiredness?","ee-nah gah-JEE-yah","Said to someone after work or a journey."],["Ba gajiya","No tiredness","bah gah-JEE-yah","The polite reply."],["Yaya iyali?","How is the family?","YAH-yah ee-YAH-lee",""],["Lafiya ƙalau","They're very well","lah-FEE-yah KAH-low",""],["Yaya aiki?","How is work?","YAH-yah AI-kee",""],["Aiki da godiya","Work is fine, thank God","AI-kee dah GOH-dee-yah",""]],
+d:[["b","Ina kwana?","Good morning?"],["g","Lafiya lau. Ina gajiya?","Very well. How's the tiredness?"],["b","Ba gajiya. Yaya iyali?","No tiredness. How is the family?"],["g","Lafiya ƙalau. Yaya aiki?","Very well. How is work?"],["b","Aiki da godiya.","Work is fine, thank God."]]},
+
+{t:"I, you, he, she",
+g:{h:"Two words for 'you'",p:["Hausa has two words for 'you': kai when you talk to a man, and ke when you talk to a woman. Ku is 'you' for a group.","Many phrases change in the same way, so you'll often see '(to a man)' and '(to a woman)' in this course."],
+t:[["Ni","I / me","nee"],["Kai","you (man)","kai"],["Ke","you (woman)","keh"],["Shi","he / him","shee"],["Ita","she / her","EE-tah"],["Mu","we / us","moo"],["Ku","you (group)","koo"],["Su","they / them","soo"]]},
+w:[["Ni","I / me","nee",""],["Kai","You (to a man)","kai",""],["Ke","You (to a woman)","keh",""],["Shi","He / him","shee",""],["Ita","She / her","EE-tah",""],["Mu","We / us","moo",""],["Ku","You (to a group)","koo",""],["Su","They / them","soo",""],["Kai fa?","And you? (to a man)","kai fah","Fa adds 'what about…?'"],["Ke fa?","And you? (to a woman)","keh fah",""]],
+d:[["b","Sannu! Ni ne Nisi.","Hello! I am Nisi."],["g",`Sannu! Ni ce ${G}.`,`Hello! I am ${G}.`],["b","Ke fa, lafiya?","And you, are you well?"],["g","Lafiya lau. Kai fa?","Very well. And you?"],["b","Lafiya lau.","Very well."]]},
+
+{t:"My name is…",
+g:{h:"Ne and ce: 'is / am'",p:["In Hausa, the word for 'is / am / are' comes at the end of the sentence: Ni Nisi ne — I am Nisi.","Use ce when the person or thing is female or feminine: Ni Amina ce — I am Amina. Use ne for everything else.","My name = sunana. Your name = sunanka (man) or sunanki (woman). His name = sunansa. Her name = sunanta."],
+t:[["Ni Nisi ne","I am Nisi","nee NEE-see neh"],["Ni Amina ce","I am Amina","nee ah-MEE-nah cheh"],["Sunansa Musa","His name is Musa","soo-NAN-sah MOO-sah"],["Sunanta Aisha","Her name is Aisha","soo-NAN-tah ai-EE-shah"]]},
+w:[["Suna","Name","SOO-nah",""],["Sunana Nisi","My name is Nisi","soo-NAH-nah NEE-see","Swap in your own name."],["Ina sunanka?","What is your name? (to a man)","ee-nah soo-NAN-kah",""],["Ina sunanki?","What is your name? (to a woman)","ee-nah soo-NAN-kee",""],["Ni ɗalibi ne","I am a student (man)","nee DAH-lee-bee neh",""],["Ni ɗaliba ce","I am a student (woman)","nee dah-LEE-bah cheh",""],["Daga ina kake?","Where are you from? (to a man)","DAH-gah ee-nah KAH-keh",""],["Daga ina kike?","Where are you from? (to a woman)","DAH-gah ee-nah KEE-keh",""],["Daga Legas nake","I am from Lagos","DAH-gah LEH-gas NAH-keh","Legas is Lagos. Swap in your town."],["Na ji daɗin haɗuwa da kai","Pleased to meet you (to a man)","nah jee dah-DIN hah-DOO-wah dah kai","To a woman: … da ke."]],
+d:[["b","Ina sunanki?","What is your name?"],["g",`Sunana ${G}. Kai fa?`,`My name is ${G}. And you?`],["b","Sunana Nisi. Daga ina kike?","My name is Nisi. Where are you from?"],["g","Daga Yola nake. Kai fa?","I'm from Yola. And you?"],["b","Daga Legas nake. Ni ɗalibi ne.","I'm from Lagos. I'm a student."]]},
+
+{t:"Please, sorry, thank you",
+g:{h:"Respect matters",p:["Always greet before you ask for anything — even a price or directions.","Use titles for older people: Baba (father), Mama (mother), Malam (sir), Hajiya and Alhaji.","Give and receive things with your right hand. Using the left hand can seem rude."],
+t:[["Don Allah","Please","don AL-lah"],["Gafara dai","Excuse me","gah-FAH-rah dai"],["Ranka ya daɗe","Respectfully, sir","RAN-kah yah DAH-deh"]]},
+w:[["Don Allah","Please","don AL-lah","Literally 'for God's sake', but polite."],["Na gode sosai","Thank you very much","nah GOH-deh SOH-sai",""],["Babu komai","No problem / You're welcome","BAH-boo KOH-mai",""],["Yi haƙuri","Sorry","yee hah-KOO-ree","Literally 'be patient'."],["Gafara dai","Excuse me","gah-FAH-rah dai","Say it to get past someone or get attention."],["Ba laifi","It's okay / No harm done","bah LAI-fee",""],["Madalla","Excellent / Well done","mah-DAL-lah",""],["Allah ya saka da alheri","May God reward you (big thanks)","AL-lah yah SAH-kah dah al-HEH-ree","A warm way to thank someone for a favour."],["Ranka ya daɗe","Long may you live (respectful 'sir')","RAN-kah yah DAH-deh","To a woman: Ranki ya daɗe."]],
+d:[["g","Gafara dai!","Excuse me!"],["b","Yi haƙuri.","Sorry."],["g","Ba laifi.","It's okay."],["b","Na gode sosai.","Thank you very much."],["g","Babu komai.","You're welcome."]]},
+
+{t:"Numbers 1–10",
+g:{h:"Numbers come after the thing",p:["In Hausa, the number comes after the noun: mota ɗaya — one car; yara biyu — two children.","Learn 1 to 10 well. Every bigger number is built from them."],
+t:[["Mota ɗaya","One car","MOH-tah DAH-yah"],["Yara biyu","Two children","YAH-rah BEE-yoo"],["Lemu uku","Three oranges","LEH-moo OO-koo"]]},
+w:[["Ɗaya","One","DAH-yah",""],["Biyu","Two","BEE-yoo",""],["Uku","Three","OO-koo",""],["Huɗu","Four","HOO-doo",""],["Biyar","Five","bee-YAR",""],["Shida","Six","SHEE-dah",""],["Bakwai","Seven","bak-WAI",""],["Takwas","Eight","tak-WAS",""],["Tara","Nine","TAH-rah",""],["Goma","Ten","GOH-mah",""]],
+d:[["b","Ɗaya, biyu, uku…","One, two, three…"],["g","Huɗu, biyar, shida!","Four, five, six!"],["b","Bakwai, takwas, tara…","Seven, eight, nine…"],["g","Goma! Madalla!","Ten! Excellent!"]]},
+
+{t:"Bigger numbers & money",
+g:{h:"Building numbers",p:["11 to 19 are 'ten and…': goma sha ɗaya = 11, goma sha biyu = 12.","Tens: ashirin 20, talatin 30, arba'in 40, hamsin 50, sittin 60, saba'in 70, tamanin 80, casa'in 90.","Join with da (and): ashirin da biyar = 25. Hundred = ɗari, thousand = dubu. Money: Naira ɗari biyar = ₦500."],
+t:[["Goma sha ɗaya","Eleven","GOH-mah shah DAH-yah"],["Ashirin da biyar","Twenty-five","ah-SHEE-rin dah bee-YAR"],["Naira ɗari biyar","500 naira","NAI-rah DAH-ree bee-YAR"]]},
+w:[["Goma sha ɗaya","Eleven","GOH-mah shah DAH-yah",""],["Goma sha biyu","Twelve","GOH-mah shah BEE-yoo",""],["Ashirin","Twenty","ah-SHEE-rin",""],["Ashirin da biyar","Twenty-five","ah-SHEE-rin dah bee-YAR",""],["Talatin","Thirty","tah-LAH-tin",""],["Hamsin","Fifty","HAM-sin",""],["Ɗari","One hundred","DAH-ree",""],["Ɗari biyar","Five hundred","DAH-ree bee-YAR",""],["Dubu","One thousand","DOO-boo",""],["Naira dubu biyu","2,000 naira","NAI-rah DOO-boo BEE-yoo",""]],
+d:[["g","Nawa ne wannan?","How much is this?"],["b","Naira ɗari biyar.","500 naira."],["g","Ɗari uku?","300?"],["b","A'a, ɗari huɗu.","No, 400."],["g","To, ga ɗari huɗu.","Okay, here is 400."]]},
+
+{t:"This and that",
+g:{h:"Wannan and wancan",p:["Wannan = this, wancan = that, waɗannan = these.","To say 'this is a…', add ne or ce at the end: Wannan littafi ne — This is a book. Wannan mota ce — This is a car (mota is feminine).","To ask: Mene ne wannan? — What is this?"],
+t:[["Wannan littafi ne","This is a book","WAN-nan lit-TAH-fee neh"],["Wannan mota ce","This is a car","WAN-nan MOH-tah cheh"],["Mene ne wannan?","What is this?","MEH-neh neh WAN-nan"]]},
+w:[["Wannan","This","WAN-nan",""],["Wancan","That","WAN-chan",""],["Waɗannan","These","wah-DAN-nan",""],["Mene ne wannan?","What is this?","MEH-neh neh WAN-nan",""],["Littafi ne","It's a book","lit-TAH-fee neh",""],["Mota ce","It's a car","MOH-tah cheh",""],["Waya ce","It's a phone","WAH-yah cheh",""],["Gida ne","It's a house","GEE-dah neh",""],["Wane ne wannan?","Who is this? (a man)","WAH-neh neh WAN-nan",""],["Wace ce wannan?","Who is this? (a woman)","WAH-cheh cheh WAN-nan",""]],
+d:[["g","Mene ne wannan?","What is this?"],["b","Waya ce. Wayata ce.","It's a phone. It's my phone."],["g","Wancan fa?","And that?"],["b","Wancan littafi ne.","That is a book."],["g","Yauwa, na gane.","Good, I understand."]]},
+
+{t:"Family",
+g:{h:"Male or female words",p:["Every Hausa noun is masculine or feminine. This decides ne or ce, and later 'my' and 'your'.","Words ending in -a are usually feminine: mota, waya, kasuwa. Most others are masculine: gida, littafi.","There are exceptions — uba (father) and ruwa (water) are masculine."],
+t:[["Uwata ce","She is my mother","oo-WAH-tah cheh"],["Ɗan'uwana ne","He is my brother","dan-oo-WAH-nah neh"]]},
+w:[["Iyali","Family","ee-YAH-lee",""],["Uba","Father","OO-bah","Also: Baba."],["Uwa","Mother","OO-wah","Also: Mama or Inna."],["Ɗa","Son","dah",""],["'Ya","Daughter","yah",""],["Ɗan'uwa","Brother / male relative","dan-OO-wah",""],["'Yar'uwa","Sister / female relative","yar-OO-wah",""],["Miji","Husband","MEE-jee",""],["Mata","Wife","MAH-tah","Also means 'women'."],["Kaka","Grandparent","KAH-kah",""],["Yara","Children","YAH-rah","One child: yaro (boy) or yarinya (girl)."]],
+d:[["b","Wace ce wannan?","Who is this?"],["g","Uwata ce.","She's my mother."],["b","Wane ne wancan?","Who is that?"],["g","Ɗan'uwana ne. Sunansa Musa.","He's my brother. His name is Musa."],["b","Madalla!","Lovely!"]]},
+
+{t:"I have…",
+g:{h:"'To have' = 'to be with'",p:["Hausa says 'I am with' to mean 'I have': Ina da mota — I have a car.","Kana da (you have, man), kina da (you have, woman), yana da (he has), tana da (she has).","Not having: Ba ni da… (I don't have), ba ka da…, ba shi da…"],
+t:[["Ina da mota","I have a car","ee-nah dah MOH-tah"],["Kana da kuɗi?","Do you have money? (to a man)","KAH-nah dah KOO-dee"],["Ba ni da lokaci","I don't have time","bah nee dah loh-KAH-chee"]]},
+w:[["Ina da…","I have…","ee-nah dah",""],["Ba ni da…","I don't have…","bah nee dah",""],["Kana da…?","Do you have…? (to a man)","KAH-nah dah",""],["Kina da…?","Do you have…? (to a woman)","KEE-nah dah",""],["Ina da mota","I have a car","ee-nah dah MOH-tah",""],["Ina da 'ya'ya biyu","I have two children","ee-nah dah YAH-yah BEE-yoo",""],["Kuɗi","Money","KOO-dee",""],["Ba ni da kuɗi","I don't have money","bah nee dah KOO-dee",""],["Lokaci","Time","loh-KAH-chee",""],["Ba ni da lokaci","I don't have time","bah nee dah loh-KAH-chee",""]],
+d:[["g","Kana da mota?","Do you have a car?"],["b","A'a, ba ni da mota. Ina da babur.","No, I don't have a car. I have a motorbike."],["g","Kana da kuɗi?","Do you have money?"],["b","Kaɗan.","A little."],["g","To, mu tafi da ƙafa!","Okay, let's go on foot!"]]},
+
+{t:"Asking questions",
+g:{h:"Question words",p:["Question words usually come first in the sentence.","Ina means 'where?' — but at the start of a statement it can also mean 'I am'. The context tells you which."],
+t:[["Me?","What?","meh"],["Wa?","Who?","wah"],["Ina?","Where?","EE-nah"],["Yaushe?","When?","YOW-sheh"],["Nawa?","How much / how many?","NAH-wah"],["Yaya?","How?","YAH-yah"],["Don me?","Why?","don meh"]]},
+w:[["Me?","What?","meh",""],["Wa?","Who?","wah",""],["Ina?","Where?","EE-nah",""],["Yaushe?","When?","YOW-sheh",""],["Nawa?","How much? / How many?","NAH-wah",""],["Yaya?","How?","YAH-yah",""],["Don me?","Why?","don meh",""],["Ina kake?","Where are you? (to a man)","ee-nah KAH-keh","To a woman: Ina kike?"],["Me ya faru?","What happened?","meh yah FAH-roo",""]],
+d:[["b","Ina kike?","Where are you?"],["g","Ina gida. Me ya faru?","I'm at home. What happened?"],["b","Babu komai. Yaushe za ki zo?","Nothing. When will you come?"],["g","Yanzu.","Now."],["b","To, madalla.","Okay, great."]]},
+
+{t:"What are you doing?",
+g:{h:"The present: 'I am …ing'",p:["Put one of these words before the action to say what someone is doing right now:","ina (I am), kana (you are, man), kina (you are, woman), yana (he is), tana (she is), muna (we are), kuna (you are, group), suna (they are).","Ina aiki — I am working. Tana girki — She is cooking."],
+t:[["Ina aiki","I am working","ee-nah AI-kee"],["Kana aiki?","Are you working? (to a man)","KAH-nah AI-kee"],["Yana barci","He is sleeping","YAH-nah BAR-chee"],["Muna wasa","We are playing","MOO-nah WAH-sah"]]},
+w:[["Me kake yi?","What are you doing? (to a man)","meh KAH-keh yee",""],["Me kike yi?","What are you doing? (to a woman)","meh KEE-keh yee",""],["Ina aiki","I'm working","ee-nah AI-kee",""],["Ina karatu","I'm studying / reading","ee-nah kah-RAH-too",""],["Ina cin abinci","I'm eating","ee-nah chin ah-BIN-chee",""],["Ina shan ruwa","I'm drinking water","ee-nah shan ROO-wah",""],["Ina zuwa","I'm coming","ee-nah ZOO-wah",""],["Yana barci","He's sleeping","YAH-nah BAR-chee",""],["Tana girki","She's cooking","TAH-nah GIR-kee",""],["Muna wasa","We're playing","MOO-nah WAH-sah",""]],
+d:[["g","Nisi, me kake yi?","Nisi, what are you doing?"],["b","Ina karatu. Ke fa?","I'm studying. And you?"],["g","Ina girki.","I'm cooking."],["b","Ina zuwa!","I'm coming!"],["g","Yauwa! Ina jiranka.","Great! I'm waiting for you."]]},
+
+{t:"I want / I don't",
+g:{h:"Not doing & wanting",p:["To say 'not' in the present, use ba na (I'm not), ba ka, ba ki, ba ya, ba ta, ba mu, ba ku, ba su.","So means 'want' or 'like'. Before a thing, it becomes son: Ina son shayi — I want tea.","Ba na so — I don't want it."],
+t:[["Ina son shayi","I want tea","ee-nah son SHAH-yee"],["Ba na son nama","I don't want meat","bah nah son NAH-mah"],["Ba ya nan","He isn't here","bah yah nan"]]},
+w:[["Ina so","I want it / I like it","ee-nah soh",""],["Ina son shayi","I want tea","ee-nah son SHAH-yee",""],["Ba na so","I don't want it","bah nah soh",""],["Ba na son nama","I don't want meat","bah nah son NAH-mah",""],["Ba na aiki yau","I'm not working today","bah nah AI-kee yow",""],["Ba ya nan","He isn't here","bah yah nan",""],["Ba ta nan","She isn't here","bah tah nan",""],["Kana so?","Do you want it? (to a man)","KAH-nah soh",""],["Kina so?","Do you want it? (to a woman)","KEE-nah soh",""],["Me kake so?","What do you want? (to a man)","meh KAH-keh soh","To a woman: Me kike so?"]],
+d:[["b","Me kike so?","What do you want?"],["g","Ina son shayi.","I want tea."],["b","Kina son burodi?","Do you want bread?"],["g","A'a, ba na so. Na gode.","No, I don't want it. Thanks."],["b","To.","Okay."]]},
+
+{t:"Food & drink",
+g:{h:"Feelings with 'jin'",p:["Jin means 'feeling'. Use it for hunger, thirst, cold and happiness.","Ina jin yunwa — I'm hungry (I'm feeling hunger). Ina jin ƙishirwa — I'm thirsty. Ina jin sanyi — I'm cold. Ina jin daɗi — I feel good."],
+t:[["Ina jin yunwa","I'm hungry","ee-nah jin YOON-wah"],["Ina jin ƙishirwa","I'm thirsty","ee-nah jin kee-SHIR-wah"],["Ina jin sanyi","I'm cold","ee-nah jin SAN-yee"]]},
+w:[["Ina jin yunwa","I'm hungry","ee-nah jin YOON-wah",""],["Ina jin ƙishirwa","I'm thirsty","ee-nah jin kee-SHIR-wah",""],["Shayi","Tea","SHAH-yee",""],["Burodi","Bread","boo-ROH-dee",""],["Shinkafa","Rice","shin-KAH-fah",""],["Wake","Beans","WAH-keh",""],["Ƙosai","Bean cakes (akara)","KOH-sai",""],["Nama","Meat","NAH-mah",""],["Kifi","Fish","KEE-fee",""],["Yana da daɗi","It's tasty","YAH-nah dah DAH-dee",""]],
+d:[["g","Ina jin yunwa.","I'm hungry."],["b","Ga shinkafa da wake.","Here's rice and beans."],["g","Madalla! Kana da ruwa?","Great! Do you have water?"],["b","Ee, ga ruwa.","Yes, here's water."],["g","Na gode. Yana da daɗi!","Thanks. It's tasty!"]]},
+
+{t:"At the market",
+g:{h:"Ga — 'here is'",p:["Ga means 'here is / here are': Ga kuɗi — Here's the money.","Bargaining is normal in the market. Greet first, ask the price, say it's expensive, then ask for the last price."],
+t:[["Ga kuɗi","Here's the money","gah KOO-dee"],["Nawa ne?","How much is it?","NAH-wah neh"],["Na ƙarshe nawa?","What's the last price?","nah KAR-sheh NAH-wah"]]},
+w:[["Kasuwa","Market","kah-SOO-wah",""],["Nawa ne?","How much is it?","NAH-wah neh",""],["Ya yi tsada","It's too expensive","yah yee TSAH-dah",""],["Ka rage min","Reduce it for me (to a man)","kah RAH-geh min","To a woman: Ki rage min."],["Na ƙarshe nawa?","What's the last price?","nah KAR-sheh NAH-wah",""],["Ga kuɗi","Here's the money","gah KOO-dee",""],["Canji","Change (money back)","CHAN-jee",""],["Lemu","Orange","LEH-moo",""],["Tumatir","Tomato","too-MAH-tir",""],["Albasa","Onion","al-BAH-sah",""]],
+d:[["g","Malam, lemu nawa ne?","Sir, how much are the oranges?"],["b","Ɗari uku.","300."],["g","Ya yi tsada! Ka rage min.","Too expensive! Reduce it for me."],["b","To, ɗari biyu da hamsin.","Okay, 250."],["g","Madalla. Ga kuɗi.","Great. Here's the money."]]},
+
+{t:"Days & time",
+g:{h:"Talking about time",p:["Today, tomorrow and yesterday need no extra word: Gobe zan zo — Tomorrow I'll come.","For a day of the week, say ranar: ranar Litinin — on Monday.","Ƙarfe means 'o'clock': ƙarfe uku — three o'clock."],
+t:[["Ranar Litinin","On Monday","RAH-nar lee-tee-NIN"],["Ƙarfe uku","Three o'clock","KAR-feh OO-koo"],["Yau wace rana ce?","What day is today?","yow WAH-cheh RAH-nah cheh"]]},
+w:[["Yau","Today","yow",""],["Gobe","Tomorrow","GOH-beh",""],["Jiya","Yesterday","JEE-yah",""],["Yanzu","Now","YAN-zoo",""],["Litinin","Monday","lee-tee-NIN",""],["Talata","Tuesday","tah-LAH-tah",""],["Laraba","Wednesday","LAH-rah-bah",""],["Alhamis","Thursday","al-HAH-mis",""],["Juma'a","Friday","JOO-mah-ah",""],["Asabar","Saturday","AH-sah-bar",""],["Lahadi","Sunday","LAH-hah-dee",""],["Ƙarfe nawa?","What time is it?","KAR-feh NAH-wah",""]],
+d:[["b","Yau wace rana ce?","What day is today?"],["g","Yau Talata ce.","Today is Tuesday."],["b","Ƙarfe nawa?","What time is it?"],["g","Ƙarfe uku.","Three o'clock."],["b","To, sai gobe!","Okay, see you tomorrow!"]]},
+
+{t:"What happened (the past)",
+g:{h:"The past: 'I did'",p:["For finished actions, put one of these before the action:","na (I), ka (you, man), kin (you, woman), ya (he), ta (she), mun (we), kun (you, group), sun (they).","Na ci abinci — I ate. Ya tafi — He went. Mun gama — We finished."],
+t:[["Na zo","I came","nah zoh"],["Kin zo","You came (woman)","kin zoh"],["Ya tafi","He went","yah TAH-fee"],["Sun isa","They arrived","soon EE-sah"]]},
+w:[["Na zo","I came","nah zoh",""],["Na ci abinci","I ate","nah chee ah-BIN-chee",""],["Ya tafi","He went","yah TAH-fee",""],["Ta dawo","She came back","tah DAH-woh",""],["Mun gama","We finished","moon GAH-mah",""],["Sun isa","They arrived","soon EE-sah",""],["Na gane","I understand / I got it","nah GAH-neh",""],["Ka gane?","Did you understand? (to a man)","kah GAH-neh",""],["Kin gane?","Did you understand? (to a woman)","kin GAH-neh",""],["Yaushe ka zo?","When did you come? (to a man)","YOW-sheh kah zoh",""]],
+d:[["g","Yaushe ka zo?","When did you come?"],["b","Na zo jiya.","I came yesterday."],["g","Musa fa?","And Musa?"],["b","Ya tafi kasuwa.","He went to the market."],["g","To, na gane.","Okay, I understand."]]},
+
+{t:"I didn't…",
+g:{h:"Not in the past: ban … ba",p:["To say you didn't do something, wrap the action: ban … ba (I didn't), ba ka … ba, ba ki … ba, bai … ba (he didn't), ba ta … ba, ba mu … ba, ba ku … ba, ba su … ba.","Ban gane ba — I didn't understand. Bai zo ba — He didn't come.","Ban sani ba (I don't know) works the same way."],
+t:[["Ban gane ba","I don't understand","ban GAH-neh bah"],["Bai zo ba","He didn't come","bai zoh bah"],["Ba su gama ba","They didn't finish","bah soo GAH-mah bah"]]},
+w:[["Ban gane ba","I don't understand","ban GAH-neh bah",""],["Ban sani ba","I don't know","ban SAH-nee bah",""],["Ban ji ba","I didn't hear","ban jee bah",""],["Ban ci ba","I didn't eat","ban chee bah",""],["Bai zo ba","He didn't come","bai zoh bah",""],["Ba ta zo ba","She didn't come","bah tah zoh bah",""],["Ba mu gama ba","We haven't finished","bah moo GAH-mah bah",""],["Ban gan shi ba","I didn't see him","ban GAN shee bah",""],["Sake faɗa","Say it again","SAH-keh FAH-dah",""]],
+d:[["b","Kin ga Musa?","Did you see Musa?"],["g","A'a, ban gan shi ba.","No, I didn't see him."],["b","Bai zo ba?","He didn't come?"],["g","Ban sani ba.","I don't know."],["b","To, zan kira shi.","Okay, I'll call him."]]},
+
+{t:"Tomorrow (the future)",
+g:{h:"The future: 'I will'",p:["For the future, use zan (I will), za ka (you, man), za ki (you, woman), zai (he), za ta (she), za mu (we), za ku (you, group), za su (they).","Zan tafi gobe — I will go tomorrow.","Won't: ba zan … ba — Ba zan zo ba (I won't come)."],
+t:[["Zan tafi gobe","I'll go tomorrow","zan TAH-fee GOH-beh"],["Zai dawo","He will come back","zai DAH-woh"],["Ba zan zo ba","I won't come","bah zan zoh bah"]]},
+w:[["Zan tafi gobe","I'll go tomorrow","zan TAH-fee GOH-beh",""],["Za ka zo?","Will you come? (to a man)","zah kah zoh",""],["Za ki zo?","Will you come? (to a woman)","zah kee zoh",""],["Zai dawo","He will come back","zai DAH-woh",""],["Za mu ci abinci","We will eat","zah moo chee ah-BIN-chee",""],["Zan kira ka","I'll call you (to a man)","zan KEE-rah kah","To a woman: Zan kira ki."],["Za mu je kasuwa","We'll go to the market","zah moo jeh kah-SOO-wah",""],["Ba zan zo ba","I won't come","bah zan zoh bah",""],["Da safe","In the morning","dah SAH-feh",""],["Tare","Together","TAH-reh",""]],
+d:[["g","Za ka zo gobe?","Will you come tomorrow?"],["b","Ee, zan zo da safe.","Yes, I'll come in the morning."],["g","Za mu je kasuwa tare.","We'll go to the market together."],["b","Madalla. Zan kira ki.","Great. I'll call you."],["g","To, sai gobe!","Okay, see you tomorrow!"]]},
+
+{t:"Your first conversation",
+g:{h:"Putting it all together",p:["You now know the four most important sentence patterns in Hausa. Look how they line up:","With these, plus your words, you can build hundreds of your own sentences. Finish today's quiz, then take the Beginner level test."],
+t:[["Ina zuwa","I am coming (now)","ee-nah ZOO-wah"],["Na zo","I came (past)","nah zoh"],["Zan zo","I will come (future)","zan zoh"],["Ban zo ba","I didn't come","ban zoh bah"],["Ba na zuwa","I'm not coming","bah nah ZOO-wah"]]},
+w:[["Ina koyon Hausa","I'm learning Hausa","ee-nah KOH-yon HOW-sah",""],["Ina jin Hausa kaɗan","I speak a little Hausa","ee-nah jin HOW-sah kah-DAN",""],["Don Allah, a hankali","Slowly, please","don AL-lah ah han-KAH-lee",""],["Me ake kira wannan da Hausa?","What is this called in Hausa?","meh AH-keh KEE-rah WAN-nan dah HOW-sah",""],["Sannu da ƙoƙari","Well done for trying","SAN-noo dah KOH-kah-ree",""],["Na ji daɗi","I'm happy / I enjoyed it","nah jee DAH-dee",""],["Allah ya kai mu","May God bring us to it","AL-lah yah kai moo","Said about future plans."]],
+d:[["g","Ina wuni, Nisi?","Good afternoon, Nisi?"],["b","Lafiya lau. Yaya karatu?","Very well. How are your studies?"],["g","Ina koyon Hausa. Ina jin Hausa kaɗan.","I'm learning Hausa. I speak a little Hausa."],["b","Madalla! Sannu da ƙoƙari.","Excellent! Well done for trying."],["g","Na gode. Gobe za mu sake karatu.","Thanks. Tomorrow we'll study again."],["b","Allah ya kai mu.","May God bring us to it."]]}
+];
+DAYS.push(
+{t:"My daily routine",
+g:{h:"Things you usually do",p:["To say what you usually do, use the 'habit' words: nakan (I usually), kakan (you usually, man), yakan (he usually), takan (she usually), mukan (we usually), sukan (they usually).","Nakan tashi da wuri — I usually get up early.","Kullum means 'every day / always'."],
+t:[["Nakan tashi da wuri","I usually get up early","NAH-kan TAH-shee dah WOO-ree"],["Yakan zo nan","He usually comes here","YAH-kan zoh nan"],["Mukan ci abinci tare","We usually eat together","MOO-kan chee ah-BIN-chee TAH-reh"]]},
+w:[["Kullum","Every day / always","KOOL-loom",""],["Nakan tashi da wuri","I usually get up early","NAH-kan TAH-shee dah WOO-ree",""],["Na tashi","I woke up / I got up","nah TAH-shee",""],["Wanka","Bath / shower","WAN-kah","Yin wanka = to bathe."],["Karin kumallo","Breakfast","kah-RIN koo-MAL-loh",""],["Abincin rana","Lunch","ah-BIN-chin RAH-nah","Literally 'food of the day'."],["Abincin dare","Dinner","ah-BIN-chin DAH-reh",""],["Zan tafi aiki","I'm going to work","zan TAH-fee AI-kee",""],["Na dawo gida","I came back home","nah DAH-woh GEE-dah",""],["Na kwanta","I went to bed","nah KWAN-tah",""]],
+d:[["b","Kullum ƙarfe nawa kike tashi?","What time do you get up every day?"],["g","Nakan tashi da ƙarfe shida. Kai fa?","I usually get up at six. And you?"],["b","Ƙarfe bakwai. Sai na yi wanka.","Seven. Then I take a bath."],["g","Kana karin kumallo?","Do you eat breakfast?"],["b","Ee, nakan sha shayi da burodi.","Yes, I usually have tea and bread."]]},
+
+{t:"My, your, his, her",
+g:{h:"Saying 'my' and 'your'",p:["'My', 'your', 'his' are added to the end of the word.","For masculine words: gidana (my house), gidanka (your, man), gidanki (your, woman), gidansa (his), gidanta (her), gidanmu (our), gidanku (your, group), gidansu (their).","For feminine words ending in -a, use -ta for 'my' and -r- for the rest: motata (my car), motarka (your car), motarsa (his car), motarta (her car)."],
+t:[["Gidana","My house","gee-DAH-nah"],["Gidansa","His house","gee-DAN-sah"],["Motata","My car","moh-TAH-tah"],["Motarka","Your car (man)","moh-TAR-kah"],["Motarta","Her car","moh-TAR-tah"]]},
+w:[["Gidana","My house","gee-DAH-nah",""],["Gidanka","Your house (to a man)","gee-DAN-kah",""],["Gidanki","Your house (to a woman)","gee-DAN-kee",""],["Gidansa","His house","gee-DAN-sah",""],["Gidanta","Her house","gee-DAN-tah",""],["Gidanmu","Our house","gee-DAN-moo",""],["Motata","My car","moh-TAH-tah",""],["Motarka","Your car (to a man)","moh-TAR-kah",""],["Wayata","My phone","wah-YAH-tah",""],["Abokina","My friend","ah-BOH-kee-nah",""]],
+d:[["g","Wannan gidanka ne?","Is this your house?"],["b","A'a, gidan abokina ne.","No, it's my friend's house."],["g","Ina gidanka?","Where is your house?"],["b","Gidana yana kusa da kasuwa.","My house is near the market."],["g","To, wannan motarka ce?","Okay, is this your car?"],["b","Ee, motata ce!","Yes, it's my car!"]]},
+
+{t:"Describing things",
+g:{h:"Big house, new car",p:["Describing words can come before the thing, with a small linker: -n for masculine, -r for feminine.","babba (big) → babban gida (a big house), babbar mota (a big car).","sabo (new) → sabon littafi (a new book), sabuwar waya (a new phone). Or use mai: gida mai kyau — a nice house."],
+t:[["Babban gida","A big house","BAB-ban GEE-dah"],["Babbar mota","A big car","BAB-bar MOH-tah"],["Sabon littafi","A new book","SAH-bon lit-TAH-fee"],["Sabuwar waya","A new phone","sah-BOO-war WAH-yah"]]},
+w:[["Babba","Big","BAB-bah",""],["Ƙarami","Small","kah-RAH-mee","Feminine: ƙarama."],["Sabo","New","SAH-boh","Feminine: sabuwa."],["Tsoho","Old","TSOH-hoh","Feminine: tsohuwa."],["Dogo","Tall","DOH-goh","Feminine: doguwa."],["Gajere","Short","gah-JEH-reh",""],["Kyakkyawa","Beautiful / handsome","kyak-KYAH-wah",""],["Mai kyau","Good / nice","mai kyow","Gida mai kyau — a nice house."],["Babban gida","A big house","BAB-ban GEE-dah",""],["Sabuwar waya","A new phone","sah-BOO-war WAH-yah",""]],
+d:[["b","Kin ga sabuwar wayata?","Have you seen my new phone?"],["g","Ee, waya ce mai kyau!","Yes, it's a nice phone!"],["b","Na gode. Tsohuwar ta lalace.","Thanks. The old one broke."],["g","Wannan babba ce sosai.","This one is very big."],["b","Ee, ina son babbar waya.","Yes, I like a big phone."]]},
+
+{t:"One, many (plurals)",
+g:{h:"Hausa plurals",p:["Hausa plurals change in different ways, so learn each one with its singular.","Common patterns: yaro → yara, gida → gidaje, mota → motoci, aboki → abokai, littafi → littattafai.","After a number, you can use the singular: yaro biyu or yara biyu — both are heard."],
+t:[["Yaro / Yara","Boy / children","YAH-roh / YAH-rah"],["Gida / Gidaje","House / houses","GEE-dah / gee-DAH-jeh"],["Mota / Motoci","Car / cars","MOH-tah / moh-TOH-chee"],["Mutum / Mutane","Person / people","MOO-toom / moo-TAH-neh"]]},
+w:[["Mutane","People","moo-TAH-neh","One person: mutum."],["Mata","Women","MAH-tah","One woman: mace."],["Maza","Men","MAH-zah","One man: namiji."],["Gidaje","Houses","gee-DAH-jeh",""],["Motoci","Cars","moh-TOH-chee",""],["Abokai","Friends","ah-BOH-kai",""],["Littattafai","Books","lit-tat-TAH-fai",""],["Abubuwa","Things","ah-boo-BOO-wah","One thing: abu."],["Kasuwanni","Markets","kah-soo-WAN-nee",""],["Mutane da yawa","Many people","moo-TAH-neh dah YAH-wah",""]],
+d:[["g","Mutane da yawa a kasuwa yau!","Lots of people at the market today!"],["b","Ee, motoci ma suna da yawa.","Yes, there are many cars too."],["g","Abokaina suna nan.","My friends are here."],["b","Ina suke?","Where are they?"],["g","Can, kusa da gidaje.","Over there, near the houses."]]},
+
+{t:"Where is it?",
+g:{h:"In, on, under, near",p:["To ask where something is: Ina … yake? (masculine) or Ina … take? (feminine). Ina wayata take? — Where is my phone?","Place words: a cikin (inside), a kan (on), a ƙarƙashin (under), a gaban (in front of), a bayan (behind), kusa da (near).","Add -n to mean 'the': littafi (a book) → littafin (the book)."],
+t:[["Ina wayata take?","Where is my phone?","EE-nah wah-YAH-tah TAH-keh"],["Tana kan tebur","It's on the table","TAH-nah kan TEH-bur"],["Yana cikin ɗaki","It's in the room","YAH-nah CHEE-kin DAH-kee"]]},
+w:[["A cikin","Inside","ah CHEE-kin",""],["A kan","On","ah kan",""],["A ƙarƙashin","Under","ah kar-KAH-shin",""],["A gaban","In front of","ah GAH-ban",""],["A bayan","Behind","ah BAH-yan",""],["Kusa da","Near","KOO-sah dah",""],["Tsakanin","Between","tsah-KAH-nin",""],["Tebur","Table","TEH-bur",""],["Ina wayata take?","Where is my phone?","EE-nah wah-YAH-tah TAH-keh",""],["Yana cikin jaka","It's in the bag","YAH-nah CHEE-kin JAH-kah",""]],
+d:[["b","Ina wayata take?","Where is my phone?"],["g","Ban sani ba. Tana kan tebur?","I don't know. Is it on the table?"],["b","A'a, babu.","No, it's not there."],["g","Duba a cikin jakarka.","Look inside your bag."],["b","Ga ta! Na gode.","Here it is! Thanks."]]},
+
+{t:"Weather & seasons",
+g:{h:"Ana — 'it is / people are'",p:["Ana is used when no one in particular is doing something: Ana ruwan sama — It's raining. Ana sanyi — It's cold.","Northern Nigeria has three main seasons: damina (rainy season), hunturu (the cold, dusty harmattan) and rani (the hot dry season)."],
+t:[["Ana ruwan sama","It's raining","AH-nah ROO-wan SAH-mah"],["Ana sanyi yau","It's cold today","AH-nah SAN-yee yow"],["Ana zafi sosai","It's very hot","AH-nah ZAH-fee SOH-sai"]]},
+w:[["Rana","Sun / day","RAH-nah",""],["Ruwan sama","Rain","ROO-wan SAH-mah","Literally 'water of the sky'."],["Sanyi","Cold","SAN-yee",""],["Zafi","Heat / hot","ZAH-fee",""],["Iska","Wind","EES-kah",""],["Hadari","Storm clouds","hah-DAH-ree",""],["Damina","Rainy season","dah-MEE-nah",""],["Hunturu","Harmattan / cold season","hoon-TOO-roo",""],["Rani","Hot dry season","RAH-nee",""],["Ana ruwan sama","It's raining","AH-nah ROO-wan SAH-mah",""]],
+d:[["g","Ana sanyi yau!","It's cold today!"],["b","Ee, hunturu ya zo.","Yes, harmattan has come."],["g","Ina son lokacin damina.","I like the rainy season."],["b","Ni kuma ina son rani.","And I like the dry season."],["g","Kai! Zafi ya yi yawa.","Ah! It's too hot."]]},
+
+{t:"How I feel",
+g:{h:"Feelings now vs. feelings that happened",p:["Ongoing feelings use ina: Ina farin ciki — I'm happy (literally 'I'm in white stomach').","Some feelings are things that happened to you, so they use na: Na gaji — I'm tired (I have become tired). Na yi fushi — I got angry.","Ka ji? / Kin ji? — Do you hear? (Used like 'you know?')"],
+t:[["Ina farin ciki","I'm happy","ee-nah FAH-rin CHEE-kee"],["Ina baƙin ciki","I'm sad","ee-nah BAH-kin CHEE-kee"],["Na gaji","I'm tired","nah GAH-jee"]]},
+w:[["Ina farin ciki","I'm happy","ee-nah FAH-rin CHEE-kee","Literally 'white stomach'."],["Ina baƙin ciki","I'm sad","ee-nah BAH-kin CHEE-kee","Literally 'black stomach'."],["Na gaji","I'm tired","nah GAH-jee",""],["Na yi fushi","I'm angry","nah yee FOO-shee",""],["Ina jin tsoro","I'm scared","ee-nah jin TSOH-roh",""],["Ina murna","I'm glad","ee-nah MOOR-nah",""],["Ina cikin damuwa","I'm worried","ee-nah CHEE-kin dah-MOO-wah",""],["Kada ka damu","Don't worry (to a man)","KAH-dah kah DAH-moo","To a woman: Kada ki damu."],["Me ya same ka?","What's wrong with you? (to a man)","meh yah SAH-meh kah","To a woman: Me ya same ki?"],["Komai zai yi daidai","Everything will be fine","KOH-mai zai yee DAI-dai",""]],
+d:[["b","Me ya same ki? Kina cikin damuwa?","What's wrong? Are you worried?"],["g","Ee, jarrabawa gobe.","Yes, an exam tomorrow."],["b","Kada ki damu. Komai zai yi daidai.","Don't worry. Everything will be fine."],["g","Na gode. Yanzu ina farin ciki.","Thanks. Now I'm happy."],["b","Madalla!","Great!"]]},
+
+{t:"Feeling sick",
+g:{h:"Ciwon — 'pain of'",p:["Ciwo means pain or illness. Add -n and a body part to say where: ciwon kai (headache), ciwon ciki (stomach ache), ciwon ƙafa (leg pain).","Ina jin ciwon kai — I have a headache (I'm feeling pain of the head).","Ba ni da lafiya — I'm not well. Jiki yana ƙara sauƙi — I'm getting better."],
+t:[["Ina jin ciwon kai","I have a headache","ee-nah jin CHEE-won kai"],["Ina da zazzaɓi","I have a fever","ee-nah dah zaz-ZAH-bee"],["Ba ni da lafiya","I'm not well","bah nee dah lah-FEE-yah"]]},
+w:[["Ba ni da lafiya","I'm not well","bah nee dah lah-FEE-yah",""],["Ina jin ciwon kai","I have a headache","ee-nah jin CHEE-won kai",""],["Ina jin ciwon ciki","I have a stomach ache","ee-nah jin CHEE-won CHEE-kee",""],["Ina da zazzaɓi","I have a fever","ee-nah dah zaz-ZAH-bee",""],["Ina da mura","I have a cold","ee-nah dah MOO-rah",""],["Asibiti","Hospital","ah-see-BEE-tee",""],["Likita","Doctor","lee-KEE-tah",""],["Magani","Medicine","mah-GAH-nee",""],["Je ka asibiti","Go to the hospital (to a man)","jeh kah ah-see-BEE-tee","To a woman: Je ki asibiti."],["Allah ya ba da lafiya","May God grant healing","AL-lah yah bah dah lah-FEE-yah",""]],
+d:[["g","Sannu, yaya jiki?","Sorry, how are you feeling?"],["b","Ba ni da lafiya. Ina da zazzaɓi.","I'm not well. I have a fever."],["g","Kai! Je ka asibiti.","Oh! Go to the hospital."],["b","To, zan je yanzu.","Okay, I'll go now."],["g","Allah ya ba da lafiya.","May God grant healing."]]},
+
+{t:"Directions",
+g:{h:"Giving instructions",p:["To tell someone what to do, you can use the action alone (Zo! — Come!) or add ka (to a man) / ki (to a woman) to be gentler: Ka juya dama — Turn right.","Landmarks matter more than street names in the North: near the mosque, past the market, by the big tree."],
+t:[["Ka juya dama","Turn right (to a man)","kah JOO-yah DAH-mah"],["Ki juya hagu","Turn left (to a woman)","kee JOO-yah HAH-goo"],["Miƙe gaba","Go straight ahead","MEE-keh GAH-bah"]]},
+w:[["Ka juya dama","Turn right (to a man)","kah JOO-yah DAH-mah",""],["Ka juya hagu","Turn left (to a man)","kah JOO-yah HAH-goo",""],["Miƙe gaba","Go straight ahead","MEE-keh GAH-bah",""],["Ya yi nisa?","Is it far?","yah yee NEE-sah",""],["Ba nisa","It's not far","bah NEE-sah",""],["Kusa da masallaci","Near the mosque","KOO-sah dah mah-sal-LAH-chee",""],["Kusa da coci","Near the church","KOO-sah dah CHOH-chee",""],["Hanya","Road / way","HAN-yah",""],["Titi","Street","TEE-tee",""],["Ka nuna min hanya","Show me the way (to a man)","kah NOO-nah min HAN-yah",""]],
+d:[["g","Gafara dai, ina asibiti?","Excuse me, where is the hospital?"],["b","Miƙe gaba, sai ki juya dama.","Go straight, then turn right."],["g","Ya yi nisa?","Is it far?"],["b","Ba nisa. Yana kusa da masallaci.","Not far. It's near the mosque."],["g","Na gode sosai.","Thank you very much."]]},
+
+{t:"Getting around",
+g:{h:"Da — 'by'",p:["Da can mean 'by' for transport: da mota (by car), da ƙafa (on foot), da achaɓa (by motorbike).","Hau means to get on / ride. Sauka means to get off / get down.","Kuɗin mota means 'the fare' (money of the vehicle)."],
+t:[["Zan je da mota","I'll go by car","zan jeh dah MOH-tah"],["Mu hau achaɓa","Let's take a motorbike","moo how ah-CHAH-bah"],["Zan sauka nan","I'll get off here","zan SOW-kah nan"]]},
+w:[["Tasha","Station / park","TAH-shah",""],["Bas","Bus","bas",""],["Achaɓa","Motorbike taxi","ah-CHAH-bah",""],["Keke napep","Tricycle (keke)","KEH-keh nah-PEP",""],["Kuɗin mota nawa ne?","How much is the fare?","koo-DIN MOH-tah NAH-wah neh",""],["Zan hau mota","I'll take a car","zan how MOH-tah",""],["Zan sauka nan","I'll get off here","zan SOW-kah nan",""],["Ka tsaya nan","Stop here (to a man)","kah TSAH-yah nan",""],["Da ƙafa","On foot","dah KAH-fah",""],["A hankali","Carefully / slowly","ah han-KAH-lee",""]],
+d:[["g","Malam, kuɗin mota nawa ne zuwa kasuwa?","Sir, how much is the fare to the market?"],["b","Naira ɗari biyu.","200 naira."],["g","To, mu tafi.","Okay, let's go."],["b","Mun iso. Zan tsaya nan?","We've arrived. Shall I stop here?"],["g","Ee, zan sauka nan. Ga kuɗi.","Yes, I'll get off here. Here's the money."]]},
+
+{t:"Work & jobs",
+g:{h:"Ɗan, 'yar, 'yan — 'person of'",p:["Ɗan (man), 'yar (woman) and 'yan (people) mean 'person of'. They make many job words.","ɗan kasuwa — trader (person of the market); 'yar kasuwa — woman trader; 'yan sanda — police.","To ask someone's job: Wane aiki kake yi? (to a man) / Wane aiki kike yi? (to a woman)."],
+t:[["Ɗan kasuwa","Trader (man)","dan kah-SOO-wah"],["'Yar kasuwa","Trader (woman)","yar kah-SOO-wah"],["'Yan sanda","Police","yan SAN-dah"]]},
+w:[["Wane aiki kake yi?","What work do you do? (to a man)","WAH-neh AI-kee KAH-keh yee","To a woman: Wane aiki kike yi?"],["Malami","Teacher (man)","mah-LAH-mee","Woman: malama."],["Likita","Doctor","lee-KEE-tah",""],["Nas","Nurse","nas","From English."],["Ɗan kasuwa","Trader (man)","dan kah-SOO-wah",""],["Manomi","Farmer","mah-NOH-mee",""],["Direba","Driver","dee-REH-bah",""],["Ma'aikaci","Worker / employee","mah-ai-KAH-chee",""],["Ni malami ne","I'm a teacher (man)","nee mah-LAH-mee neh",""],["Ina aiki a asibiti","I work at a hospital","ee-nah AI-kee ah ah-see-BEE-tee",""]],
+d:[["b","Wane aiki kike yi?","What work do you do?"],["g","Ni nas ce. Ina aiki a asibiti.","I'm a nurse. I work at a hospital."],["b","Madalla! Ni malami ne.","Great! I'm a teacher."],["g","Kana koyar da Turanci?","Do you teach English?"],["b","A'a, ina koyar da lissafi.","No, I teach maths."]]},
+
+{t:"Phone calls & messages",
+g:{h:"Me, you, him, her (after an action)",p:["After an action, use these: ni (me), ka (you, man), ki (you, woman), shi (him), ta (her), mu (us), ku (you, group), su (them).","Ka kira ni — Call me. Zan kira shi — I'll call him. Na gan ta — I saw her."],
+t:[["Ka kira ni","Call me (to a man)","kah KEE-rah nee"],["Zan kira shi","I'll call him","zan KEE-rah shee"],["Na gan ta","I saw her","nah GAN tah"]]},
+w:[["Ka kira ni","Call me (to a man)","kah KEE-rah nee","To a woman: Ki kira ni."],["Zan kira ki","I'll call you (to a woman)","zan KEE-rah kee",""],["Aiko min da saƙo","Send me a message","AI-koh min dah SAH-koh",""],["Saƙo","Message","SAH-koh",""],["Lambar waya","Phone number","LAM-bar WAH-yah",""],["Ba na jin ka sosai","I can't hear you well (to a man)","bah nah jin kah SOH-sai",""],["Wayata ta mutu","My phone is dead","wah-YAH-tah tah MOO-too","Literally 'my phone died'."],["Katin waya","Recharge card","kah-TIN WAH-yah",""],["Ka ji?","Do you hear? / Okay?","kah jee",""],["Sai na kira ka","I'll call you later (to a man)","sigh nah KEE-rah kah",""]],
+d:[["g","Halo? Nisi, kana jina?","Hello? Nisi, can you hear me?"],["b","Ba na jin ki sosai.","I can't hear you well."],["g","Wayata tana mutuwa. Aiko min da saƙo.","My phone is dying. Send me a message."],["b","To, zan aiko yanzu.","Okay, I'll send it now."],["g","Na gode. Sai anjima!","Thanks. See you later!"]]},
+
+{t:"Plans & invitations",
+g:{h:"Let's… and shall I…?",p:["Mu + action = let's: Mu tafi — Let's go. Mu ci abinci — Let's eat.","In + action = shall I / let me: In zo? — Shall I come? In taimake ka? — Shall I help you?","Biki is any celebration — a wedding, a naming ceremony or a party."],
+t:[["Mu tafi","Let's go","moo TAH-fee"],["In zo?","Shall I come?","in zoh"],["In taimake ka?","Shall I help you? (to a man)","in tai-MAH-keh kah"]]},
+w:[["Mu tafi","Let's go","moo TAH-fee",""],["In zo?","Shall I come?","in zoh",""],["Biki","Celebration / party","BEE-kee",""],["Bikin aure","Wedding","BEE-kin OW-reh",""],["Suna","Naming ceremony","SOO-nah","Same word as 'name'."],["Za ka zo bikina?","Will you come to my party? (to a man)","zah kah zoh bee-KEE-nah",""],["Insha Allah","God willing","in-SHAH AL-lah","Very common when talking about plans."],["Ba zan samu dama ba","I won't get the chance","bah zan SAH-moo DAH-mah bah",""],["Sai mun haɗu","See you when we meet","sigh moon hah-DOO",""],["Da yamma","In the evening","dah YAM-mah",""]],
+d:[["g","Nisi, za ka zo bikin aure na yayata?","Nisi, will you come to my sister's wedding?"],["b","Yaushe ne?","When is it?"],["g","Ranar Asabar, da yamma.","On Saturday, in the evening."],["b","Insha Allah, zan zo.","God willing, I'll come."],["g","Madalla! Sai mun haɗu.","Great! See you then."]]},
+
+{t:"Likes & hobbies",
+g:{h:"Liking to do things",p:["Ina son + an activity = I like doing it: Ina son karatu — I like reading. Ina son kallon fim — I like watching films.","Ba na son… — I don't like… Me kake so? — What do you like? (to a man)"],
+t:[["Ina son karatu","I like reading","ee-nah son kah-RAH-too"],["Ina son kallon ƙwallo","I like watching football","ee-nah son KAL-lon KWAL-loh"],["Ba na son rawa","I don't like dancing","bah nah son RAH-wah"]]},
+w:[["Ƙwallon ƙafa","Football","KWAL-lon KAH-fah",""],["Kallon fim","Watching films","KAL-lon fim",""],["Kiɗa","Music","KEE-dah",""],["Waƙa","Song / singing","WAH-kah",""],["Rawa","Dance / dancing","RAH-wah",""],["Wasa","Game / playing","WAH-sah",""],["Ina son kiɗa","I like music","ee-nah son KEE-dah",""],["Me kake so ka yi?","What do you like to do? (to a man)","meh KAH-keh soh kah yee",""],["Lokacin hutu","Free time","loh-KAH-chin HOO-too",""],["Ina son ƙwallon ƙafa sosai","I really like football","ee-nah son KWAL-lon KAH-fah SOH-sai",""]],
+d:[["g","Me kake so ka yi a lokacin hutu?","What do you like to do in your free time?"],["b","Ina son ƙwallon ƙafa sosai. Ke fa?","I really like football. And you?"],["g","Ina son kiɗa da rawa.","I like music and dancing."],["b","Kina son kallon fim?","Do you like watching films?"],["g","Ee, sosai!","Yes, a lot!"]]},
+
+{t:"Comparing things",
+g:{h:"Fi — 'more than'",p:["Fi means 'to be more than'. Wannan ya fi wancan girma — This is bigger than that (literally 'this exceeds that in size').","Na fi son shayi — I prefer tea (I like tea more).","Mafi means 'the most': mafi kyau — the best."],
+t:[["Ya fi girma","It's bigger","yah fee GIR-mah"],["Na fi son shayi","I prefer tea","nah fee son SHAH-yee"],["Mafi kyau","The best","MAH-fee kyow"]]},
+w:[["Ya fi kyau","It's better","yah fee kyow",""],["Ya fi girma","It's bigger","yah fee GIR-mah",""],["Ya fi tsada","It's more expensive","yah fee TSAH-dah",""],["Na fi son shayi","I prefer tea","nah fee son SHAH-yee",""],["Mafi kyau","The best","MAH-fee kyow",""],["Daidai suke","They're the same","DAI-dai SOO-keh",""],["Girma","Size / bigness","GIR-mah",""],["Tsawo","Height / length","TSAH-woh",""],["Musa ya fi ni tsawo","Musa is taller than me","MOO-sah yah fee nee TSAH-woh",""],["Wanne ya fi?","Which one is better?","WAN-neh yah fee",""]],
+d:[["b","Wanne ya fi kyau, ja ko shuɗi?","Which is better, red or blue?"],["g","Na fi son shuɗi.","I prefer blue."],["b","Amma ja ya fi arha.","But the red is cheaper."],["g","To, saya ja!","Okay, buy the red!"],["b","Ha ha, to.","Ha ha, okay."]]},
+
+{t:"Clothes & shopping",
+g:{h:"Akwai and babu",p:["Akwai means 'there is / there are'. Babu means 'there isn't / there aren't'.","Akwai babba? — Is there a big one? Babu — There isn't any.","Gwada means to try: Zan gwada — I'll try it on."],
+t:[["Akwai babba?","Is there a big one?","AK-wai BAB-bah"],["Babu","There isn't any","BAH-boo"],["Zan gwada","I'll try it on","zan GWAH-dah"]]},
+w:[["Riga","Shirt / gown","REE-gah",""],["Wando","Trousers","WAN-doh",""],["Takalmi","Shoes","tah-KAL-mee",""],["Hula","Cap","HOO-lah",""],["Atamfa","Ankara fabric / wrapper","ah-TAM-fah",""],["Launi","Colour","LOW-nee",""],["Akwai babba?","Is there a big one?","AK-wai BAB-bah",""],["Akwai wani launi?","Is there another colour?","AK-wai WAH-nee LOW-nee",""],["Zan gwada","I'll try it on","zan GWAH-dah",""],["Ya yi min daidai","It fits me","yah yee min DAI-dai",""]],
+d:[["g","Malam, akwai wannan riga a babba?","Sir, is there this shirt in a big size?"],["b","Ee, akwai. Ga ta.","Yes, there is. Here it is."],["g","Zan gwada.","I'll try it on."],["b","Ya yi miki daidai?","Does it fit you?"],["g","Ee, ya yi min daidai. Nawa ne?","Yes, it fits me. How much is it?"]]},
+
+{t:"Around the house",
+g:{h:"Simple commands",p:["Many everyday instructions are just the action word: Rufe ƙofa — Close the door. Buɗe taga — Open the window.","Add don Allah to make them polite: Don Allah, rufe ƙofa."],
+t:[["Rufe ƙofa","Close the door","ROO-feh KOH-fah"],["Buɗe taga","Open the window","BOO-deh TAH-gah"],["Kunna wuta","Turn on the light","KOON-nah WOO-tah"]]},
+w:[["Ɗaki","Room","DAH-kee",""],["Ɗakin girki","Kitchen","DAH-kin GIR-kee",""],["Banɗaki","Bathroom / toilet","ban-DAH-kee",""],["Gado","Bed","GAH-doh",""],["Kujera","Chair","koo-JEH-rah",""],["Ƙofa","Door","KOH-fah",""],["Taga","Window","TAH-gah",""],["Rufe ƙofa","Close the door","ROO-feh KOH-fah",""],["Buɗe taga","Open the window","BOO-deh TAH-gah",""],["Kunna wuta","Turn on the light","KOON-nah WOO-tah",""]],
+d:[["g","Don Allah, buɗe taga. Ana zafi.","Please, open the window. It's hot."],["b","To. In kunna fanka?","Okay. Shall I turn on the fan?"],["g","Ee, don Allah.","Yes, please."],["b","Babu wuta!","There's no power!"],["g","Kai! To, mu zauna a waje.","Oh! Okay, let's sit outside."]]},
+
+{t:"Telling a story",
+g:{h:"When…, after…, before…",p:["When telling a story, the past words change slightly after lokacin da (when), bayan (after) and kafin (before): na, ka, kika, ya, ta, muka, kuka, suka.","Lokacin da muka isa… — When we arrived… Bayan na ci abinci, na kwanta — After I ate, I went to bed.","Sai means 'then': Sai muka tafi — Then we left."],
+t:[["Lokacin da na zo","When I came","loh-KAH-chin dah nah zoh"],["Bayan muka ci abinci","After we ate","BAH-yan MOO-kah chee ah-BIN-chee"],["Sai suka tafi","Then they left","sigh SOO-kah TAH-fee"]]},
+w:[["Lokacin da","When (in a story)","loh-KAH-chin dah",""],["Bayan","After","BAH-yan",""],["Kafin","Before","KAH-fin",""],["Sai","Then","sigh",""],["Lokacin da muka isa","When we arrived","loh-KAH-chin dah MOO-kah EE-sah",""],["Sai suka tafi","Then they left","sigh SOO-kah TAH-fee",""],["Jiya da dare","Last night","JEE-yah dah DAH-reh",""],["Bara","Last year","BAH-rah",""],["Wani abu ya faru","Something happened","WAH-nee AH-boo yah FAH-roo",""],["Kin san me ya faru?","Do you know what happened? (to a woman)","kin san meh yah FAH-roo",""]],
+d:[["b","Kin san me ya faru jiya?","Do you know what happened yesterday?"],["g","A'a, me ya faru?","No, what happened?"],["b","Lokacin da na isa kasuwa, sai na ga Musa.","When I got to the market, I saw Musa."],["g","Gaskiya? Bayan nan fa?","Really? And after that?"],["b","Sai muka ci tsire tare!","Then we ate suya together!"]]},
+
+{t:"Asking for help",
+g:{h:"Iya — 'can'",p:["Iya means 'to be able'. Za ka iya…? — Can you…? (to a man). Za ki iya…? (to a woman).","Zan iya — I can. Ba zan iya ba — I can't.","Ba means 'give': Ka ba ni ruwa — Give me water."],
+t:[["Za ka iya taimaka min?","Can you help me? (to a man)","zah kah EE-yah tai-MAH-kah min"],["Zan iya","I can","zan EE-yah"],["Ba zan iya ba","I can't","bah zan EE-yah bah"]]},
+w:[["Za ka iya taimaka min?","Can you help me? (to a man)","zah kah EE-yah tai-MAH-kah min","To a woman: Za ki iya taimaka min?"],["Zan iya","I can","zan EE-yah",""],["Ba zan iya ba","I can't","bah zan EE-yah bah",""],["Ka ba ni ruwa","Give me water (to a man)","kah bah nee ROO-wah",""],["Ka ara min biro","Lend me a pen (to a man)","kah AH-rah min BEE-roh",""],["Ka jira ni","Wait for me (to a man)","kah JEE-rah nee",""],["Ka zo nan","Come here (to a man)","kah zoh nan",""],["Ka maimaita","Repeat it (to a man)","kah mai-MAI-tah",""],["Ka rubuta min","Write it for me (to a man)","kah roo-BOO-tah min",""],["Allah ya saka da alheri","May God reward you","AL-lah yah SAH-kah dah al-HEH-ree",""]],
+d:[["g","Nisi, za ka iya taimaka min?","Nisi, can you help me?"],["b","Ee, zan iya. Me kike so?","Yes, I can. What do you want?"],["g","Ka rubuta min wannan da Hausa.","Write this for me in Hausa."],["b","To, ga shi.","Okay, here it is."],["g","Allah ya saka da alheri!","May God reward you!"]]},
+
+{t:"Real conversation skills",
+g:{h:"Keeping a conversation going",p:["Short reactions make you sound natural: Haka ne (That's right), Gaskiya ne (It's true), Ashe! (Oh really! — surprise).","When you're lost, don't stop — ask: Me kake nufi? (What do you mean?) or Ka maimaita (Say it again).","Finish today's quiz, then take the Intermediate level test."],
+t:[["Haka ne","That's right","HAH-kah neh"],["Ashe!","Oh really!","AH-sheh"],["Me kake nufi?","What do you mean? (to a man)","meh KAH-keh NOO-fee"]]},
+w:[["Haka ne","That's right","HAH-kah neh",""],["Ba haka ba ne","That's not so","bah HAH-kah bah neh",""],["Gaskiya ne","It's true","gas-KEE-yah neh",""],["Ƙarya ne","It's a lie","KAR-yah neh",""],["Ashe!","Oh really!","AH-sheh",""],["Wataƙila","Maybe","wah-tah-KEE-lah",""],["Tabbas","Definitely","TAB-bas",""],["Me kake nufi?","What do you mean? (to a man)","meh KAH-keh NOO-fee","To a woman: Me kike nufi?"],["Amma","But","AM-mah",""],["Saboda","Because","sah-BOH-dah",""]],
+d:[["g","Nisi, ka ji? Ina koyon Hausa kullum.","Nisi, you know? I'm learning Hausa every day."],["b","Ashe! Saboda me?","Really! Why?"],["g","Saboda ina son yin magana da mutane.","Because I want to talk with people."],["b","Haka ne. Kin iya sosai yanzu!","That's right. You're very good now!"],["g","Wataƙila. Amma tabbas zan ci gaba.","Maybe. But I'll definitely keep going."]]}
+);
+
+DAYS.push(
+{t:"Giving your opinion",
+g:{h:"I think… I agree…",p:["Ina ganin… means 'I think…' (literally 'I am seeing…'). A ganina… means 'In my view…'.","Na yarda — I agree. Ban yarda ba — I don't agree.","Disagreeing politely matters: start with Gaskiya ne, amma… (That's true, but…)."],
+t:[["Ina ganin haka ne","I think that's right","ee-nah GAH-nin HAH-kah neh"],["A ganina…","In my view…","ah gah-NEE-nah"],["Gaskiya ne, amma…","That's true, but…","gas-KEE-yah neh AM-mah"]]},
+w:[["Ina ganin…","I think…","ee-nah GAH-nin",""],["A ganina…","In my view…","ah gah-NEE-nah",""],["Na yarda","I agree","nah YAR-dah",""],["Ban yarda ba","I don't agree","ban YAR-dah bah",""],["Me kake gani?","What do you think? (to a man)","meh KAH-keh GAH-nee","To a woman: Me kike gani?"],["Gaskiya ne, amma…","That's true, but…","gas-KEE-yah neh AM-mah",""],["Ra'ayi","Opinion","rah-AH-yee",""],["Kowa da ra'ayinsa","Everyone has their own opinion","KOH-wah dah rah-ah-YIN-sah",""],["Ka yi gaskiya","You're right (to a man)","kah yee gas-KEE-yah","To a woman: Kin yi gaskiya."],["Ban tabbata ba","I'm not sure","ban tab-BAH-tah bah",""]],
+d:[["g","Me kake gani? Lagos ya fi Kano?","What do you think? Is Lagos better than Kano?"],["b","A ganina, Kano ya fi daɗi.","In my view, Kano is nicer."],["g","Gaskiya ne, amma Lagos yana da aiki.","That's true, but Lagos has work."],["b","Na yarda. Kowa da ra'ayinsa.","I agree. Everyone has their own opinion."],["g","Haka ne!","That's right!"]]},
+
+{t:"If…",
+g:{h:"Idan — 'if'",p:["Idan (or in) means 'if'. The 'if' part usually uses the past form: Idan ka zo, za mu tafi — If you come, we'll go.","Idan Allah ya yarda — If God wills (God willing).","In ba haka ba — Otherwise / If not."],
+t:[["Idan ka zo, za mu tafi","If you come, we'll go","ee-DAN kah zoh zah moo TAH-fee"],["Idan an yi ruwan sama…","If it rains…","ee-DAN an yee ROO-wan SAH-mah"],["In ba haka ba","Otherwise","in bah HAH-kah bah"]]},
+w:[["Idan","If","ee-DAN",""],["Idan ka zo, za mu tafi","If you come, we'll go","ee-DAN kah zoh zah moo TAH-fee",""],["Idan na samu kuɗi…","If I get money…","ee-DAN nah SAH-moo KOO-dee",""],["Idan Allah ya yarda","God willing","ee-DAN AL-lah yah YAR-dah",""],["In ba haka ba","Otherwise","in bah HAH-kah bah",""],["Idan kana so","If you want (to a man)","ee-DAN KAH-nah soh",""],["Ko da yake","Even though","koh dah YAH-keh",""],["Ko","Or / even","koh",""],["Sai dai","Except / unless","sigh dai",""],["Idan babu matsala","If there's no problem","ee-DAN BAH-boo mat-SAH-lah",""]],
+d:[["b","Idan kin samu lokaci gobe, mu je kasuwa.","If you get time tomorrow, let's go to the market."],["g","To, idan ba a yi ruwan sama ba.","Okay, if it doesn't rain."],["b","Idan an yi ruwa fa?","And if it rains?"],["g","Sai mu tafi jibi.","Then we'll go the day after."],["b","Idan Allah ya yarda.","God willing."]]},
+
+{t:"He said, she said",
+g:{h:"Ce — 'say'",p:["Ce means 'to say'. Ya ce… — He said… Ta ce… — She said… Na ce… — I said…","Ya ce zai zo — He said he'll come. Ta ce ba ta da lafiya — She said she isn't well.","An ce… means 'It is said / people say…'."],
+t:[["Ya ce zai zo","He said he'll come","yah cheh zai zoh"],["Ta ce ba ta da lafiya","She said she isn't well","tah cheh bah tah dah lah-FEE-yah"],["An ce…","It's said that…","an cheh"]]},
+w:[["Ya ce…","He said…","yah cheh",""],["Ta ce…","She said…","tah cheh",""],["Na ce…","I said…","nah cheh",""],["Me ya ce?","What did he say?","meh yah cheh",""],["Ya ce zai zo","He said he'll come","yah cheh zai zoh",""],["An ce…","It's said that…","an cheh",""],["Ka gaya masa","Tell him (to a man)","kah GAH-yah MAH-sah",""],["Ki gaya mata","Tell her (to a woman)","kee GAH-yah MAH-tah",""],["Labari","News / story","lah-BAH-ree",""],["Ban ji labari ba","I haven't heard the news","ban jee lah-BAH-ree bah",""]],
+d:[["g","Musa ya kira ka?","Did Musa call you?"],["b","Ee, ya ce ba zai zo yau ba.","Yes, he said he won't come today."],["g","Me ya faru?","What happened?"],["b","Ya ce ba shi da lafiya.","He said he isn't well."],["g","Kai! Ka gaya masa Allah ya ba da lafiya.","Oh! Tell him get well soon."]]},
+
+{t:"In order to…",
+g:{h:"Don and saboda",p:["Saboda means 'because (of)': Ban zo ba saboda ruwan sama — I didn't come because of the rain.","Don + in means 'in order to': Na zo don in gan ka — I came (in order) to see you.","After don, use the 'let' forms: in (I), ka/ki (you), ya (he), ta (she), mu (we)."],
+t:[["Na zo don in gan ka","I came to see you (a man)","nah zoh don in GAN kah"],["Saboda ruwan sama","Because of the rain","sah-BOH-dah ROO-wan SAH-mah"],["Don me?","Why? (for what?)","don meh"]]},
+w:[["Saboda","Because","sah-BOH-dah",""],["Don in…","In order to… (me)","don in",""],["Na zo don in gan ka","I came to see you (to a man)","nah zoh don in GAN kah",""],["Ina koyon Hausa don in yi magana","I'm learning Hausa so I can talk","ee-nah KOH-yon HOW-sah don in yee mah-GAH-nah",""],["Saboda me?","Because of what? / Why?","sah-BOH-dah meh",""],["Saboda haka","So / therefore","sah-BOH-dah HAH-kah",""],["Domin","For / so that","DOH-min",""],["Magana","Talk / speech","mah-GAH-nah",""],["Shi ya sa","That's why","shee yah sah",""],["Ban zo ba saboda ruwan sama","I didn't come because of the rain","ban zoh bah sah-BOH-dah ROO-wan SAH-mah",""]],
+d:[["g","Saboda me ka zo Yola?","Why did you come to Yola?"],["b","Na zo don in yi aiki.","I came to work."],["g","Kana koyon Hausa?","Are you learning Hausa?"],["b","Ee, don in yi magana da mutane.","Yes, so I can talk with people."],["g","Shi ya sa kake iya Hausa!","That's why you can speak Hausa!"]]},
+
+{t:"Must & should",
+g:{h:"Dole and ya kamata",p:["Dole ne… means 'it's necessary / I must': Dole ne in tafi — I must go.","Ya kamata means 'it's proper / you should': Ya kamata ka huta — You should rest.","Bai kamata ba — You shouldn't / it's not proper."],
+t:[["Dole ne in tafi","I must go","DOH-leh neh in TAH-fee"],["Ya kamata ka huta","You should rest (to a man)","yah kah-MAH-tah kah HOO-tah"],["Bai kamata ba","It's not right","bai kah-MAH-tah bah"]]},
+w:[["Dole ne","It's necessary / must","DOH-leh neh",""],["Dole ne in tafi","I must go","DOH-leh neh in TAH-fee",""],["Ya kamata","You should / it's proper","yah kah-MAH-tah",""],["Ya kamata ka huta","You should rest (to a man)","yah kah-MAH-tah kah HOO-tah",""],["Bai kamata ba","It's not right / you shouldn't","bai kah-MAH-tah bah",""],["Ba dole ba ne","It's not compulsory","bah DOH-leh bah neh",""],["Wajibi","Obligation / duty","wah-JEE-bee",""],["Ka tuna","Remember (to a man)","kah TOO-nah",""],["Kada ka manta","Don't forget (to a man)","KAH-dah kah MAN-tah",""],["Ya zama dole","It has become necessary","yah zah-MAH DOH-leh",""]],
+d:[["b","Ƙarfe nawa? Dole ne in tafi.","What time is it? I must go."],["g","Ka zauna, ya kamata ka ci abinci.","Sit down, you should eat."],["b","Ba zan iya ba, ina da taro.","I can't, I have a meeting."],["g","To, kada ka manta gobe.","Okay, don't forget tomorrow."],["b","Ba zan manta ba!","I won't forget!"]]},
+
+{t:"Money & banking",
+g:{h:"To me, to him, to her",p:["When you give or send something to someone, use: min (to me), maka (to you, man), miki (to you, woman), masa (to him), mata (to her), mana (to us), musu (to them).","Ka tura min kuɗi — Send me money. Na kawo masa abinci — I brought him food."],
+t:[["Ka tura min kuɗi","Send me money (to a man)","kah TOO-rah min KOO-dee"],["Na kawo masa","I brought it to him","nah KAH-woh MAH-sah"],["Zan aika miki","I'll send it to you (a woman)","zan AI-kah MEE-kee"]]},
+w:[["Banki","Bank","BAN-kee",""],["Asusu","Account","ah-SOO-soo",""],["Tura kuɗi","Send / transfer money","TOO-rah KOO-dee",""],["Ka tura min kuɗi","Send me money (to a man)","kah TOO-rah min KOO-dee",""],["Cire kuɗi","Withdraw money","CHEE-reh KOO-dee",""],["Bashi","Loan / debt","BAH-shee",""],["Ina bin ka bashi","You owe me (to a man)","ee-nah bin kah BAH-shee",""],["Albashi","Salary","al-BAH-shee",""],["Arha","Cheap","AR-hah",""],["Kuɗin ya iso?","Has the money arrived?","koo-DIN yah EE-soh",""]],
+d:[["g","Nisi, ka tura min kuɗin?","Nisi, did you send me the money?"],["b","Ee, na tura miki jiya.","Yes, I sent it to you yesterday."],["g","Ban gani ba tukuna.","I haven't seen it yet."],["b","Ki duba asusunki kuma.","Check your account again."],["g","Ga shi! Ya iso. Na gode.","Here it is! It arrived. Thanks."]]},
+
+{t:"Travel",
+g:{h:"Next week, last month",p:["Time words: mako (week), wata (month), shekara (year).","Mai zuwa means 'next' (coming): mako mai zuwa — next week.","Da ya wuce means 'last' (that passed): watan da ya wuce — last month."],
+t:[["Mako mai zuwa","Next week","MAH-koh mai ZOO-wah"],["Watan da ya wuce","Last month","wah-TAN dah yah WOO-cheh"],["Shekara mai zuwa","Next year","sheh-KAH-rah mai ZOO-wah"]]},
+w:[["Tafiya","Journey / travel","tah-FEE-yah",""],["Jirgin sama","Aeroplane","JIR-gin SAH-mah",""],["Jirgin ƙasa","Train","JIR-gin KAH-sah",""],["Mako mai zuwa","Next week","MAH-koh mai ZOO-wah",""],["Watan da ya wuce","Last month","wah-TAN dah yah WOO-cheh",""],["Zan yi tafiya zuwa Kano","I'm travelling to Kano","zan yee tah-FEE-yah ZOO-wah KAH-noh",""],["Yaushe za ka dawo?","When will you come back? (to a man)","YOW-sheh zah kah DAH-woh",""],["Kaya","Luggage / things","KAH-yah",""],["Mun sauka lafiya","We arrived safely","moon SOW-kah lah-FEE-yah",""],["A sauka lafiya","Safe journey","ah SOW-kah lah-FEE-yah","Literally 'may you land safely'."]],
+d:[["g","Kana tafiya ne?","Are you travelling?"],["b","Ee, zan tafi Abuja mako mai zuwa.","Yes, I'm going to Abuja next week."],["g","Da mota ko da jirgin sama?","By car or by plane?"],["b","Da mota. Zan dawo bayan kwana uku.","By car. I'll be back after three days."],["g","Allah ya kiyaye. A sauka lafiya!","May God protect you. Safe journey!"]]},
+
+{t:"Festivals & celebrations",
+g:{h:"Barka da… — 'Blessings on…'",p:["Barka da… is the greeting for any occasion: Barka da Sallah (Happy Eid), Barka da Kirsimeti (Merry Christmas), Barka da sabuwar shekara (Happy New Year).","During Ramadan, people greet each other at sunset with Barka da shan ruwa — blessings on breaking the fast.","Hawan Sallah is the famous Durbar horse parade at Eid in the North."],
+t:[["Barka da Sallah","Happy Eid","BAR-kah dah SAL-lah"],["Barka da Kirsimeti","Merry Christmas","BAR-kah dah kir-see-MEH-tee"],["Barka da sabuwar shekara","Happy New Year","BAR-kah dah sah-BOO-war sheh-KAH-rah"]]},
+w:[["Barka da Sallah","Happy Eid","BAR-kah dah SAL-lah",""],["Barka da Kirsimeti","Merry Christmas","BAR-kah dah kir-see-MEH-tee",""],["Barka da sabuwar shekara","Happy New Year","BAR-kah dah sah-BOO-war sheh-KAH-rah",""],["Azumi","Fasting / Ramadan","ah-ZOO-mee",""],["Barka da shan ruwa","Blessings on breaking the fast","BAR-kah dah shan ROO-wah",""],["Hawan Sallah","Eid Durbar parade","HAH-wan SAL-lah",""],["Biki","Celebration","BEE-kee",""],["Allah ya maimaita mana","May God let us see it again","AL-lah yah mai-MAI-tah MAH-nah","A common reply to festive greetings."],["Kyauta","Gift","KYOW-tah",""],["Sabbin kaya","New clothes","SAB-bin KAH-yah","Everyone wears new clothes at Sallah."]],
+d:[["b","Barka da Sallah!","Happy Eid!"],["g","Barka! Allah ya maimaita mana.","Blessings! May God let us see it again."],["b","Amin. Kin je Hawan Sallah?","Amen. Did you go to the Durbar?"],["g","Ee, dawakai suna da kyau sosai!","Yes, the horses were very beautiful!"],["b","Ga kyautarki.","Here's your gift."]]},
+
+{t:"Respect & greetings culture",
+g:{h:"Greeting the family",p:["In Hausa culture, you greet the whole household, not just the person: Ka gaishe da gida — Greet your family for me. The reply: Za su ji — They will hear.","Never call an elder by their name. Use Baba, Mama, Hajiya, Alhaji or Malam.","Kunya (modesty, shyness) is valued. Speak softly to elders and avoid arguing in public."],
+t:[["Ka gaishe da gida","Greet your family (to a man)","kah GAI-sheh dah GEE-dah"],["Za su ji","They will hear (reply)","zah soo jee"],["Ina wuni, Hajiya?","Good afternoon, Hajiya","EE-nah WOO-nee HAH-jee-yah"]]},
+w:[["Ka gaishe da gida","Greet your family for me (to a man)","kah GAI-sheh dah GEE-dah","To a woman: Ki gaishe da gida."],["Za su ji","They will hear","zah soo jee","The reply to a greeting sent to family."],["Ina yini, Baba?","Good afternoon, father/sir","ee-nah YEE-nee BAH-bah","Yini and wuni mean the same."],["Girmamawa","Respect","gir-mah-MAH-wah",""],["Kunya","Modesty / shyness","KOON-yah",""],["Ladabi","Good manners","lah-DAH-bee",""],["Na gaida ka","Greetings to you (respectful)","nah GAI-dah kah",""],["Ranki ya daɗe","Long may you live (to a woman)","RAN-kee yah DAH-deh",""],["Mutunci","Dignity / honour","moo-TOON-chee",""],["Barka da zuwa","Welcome","BAR-kah dah ZOO-wah",""]],
+d:[["b","Ina yini, Hajiya?","Good afternoon, Hajiya?"],["g","Lafiya lau, ɗana. Yaya gida?","Very well, my son. How is home?"],["b","Lafiya ƙalau. Suna gaishe ki.","All well. They send their greetings."],["g","Ka gaishe da gida.","Greet your family for me."],["b","Za su ji. Sai anjima, Hajiya.","They will hear. See you later, Hajiya."]]},
+
+{t:"Weddings, births & condolences",
+g:{h:"Allah ya… — prayers for every occasion",p:["Hausa speakers use short prayers for life events. They start with Allah ya… (May God…).","Wedding: Allah ya sa alheri — May God make it a blessing. New baby: Allah ya raya — May God let the child grow.","Death: Allah ya jiƙansa (him) / Allah ya jiƙanta (her) — May God have mercy on them. Reply: Amin."],
+t:[["Allah ya sa alheri","May it be a blessing","AL-lah yah sah al-HEH-ree"],["Allah ya raya","May the child grow well","AL-lah yah RAH-yah"],["Allah ya jiƙansa","May God have mercy on him","AL-lah yah jee-KAN-sah"]]},
+w:[["Aure","Marriage","OW-reh",""],["Amarya","Bride","ah-MAR-yah",""],["Ango","Groom","AN-goh",""],["Allah ya sa alheri","May God make it a blessing","AL-lah yah sah al-HEH-ree","Said at weddings and good news."],["Haihuwa","Birth","hai-HOO-wah",""],["Allah ya raya","May God let the child grow","AL-lah yah RAH-yah","Said to new parents."],["Ta'aziyya","Condolence visit","tah-ah-ZEE-yah",""],["Allah ya jiƙansa","May God have mercy on him","AL-lah yah jee-KAN-sah","For a woman: Allah ya jiƙanta."],["Amin","Amen","AH-meen",""],["Mun yi rashi","We've suffered a loss","moon yee RAH-shee",""]],
+d:[["g","Kin ji? Yayata ta haihu!","Did you hear? My sister had a baby!"],["b","Masha Allah! Allah ya raya.","Wonderful! May the child grow well."],["g","Amin. Za a yi suna ranar Asabar.","Amen. The naming is on Saturday."],["b","Insha Allah zan zo.","God willing, I'll come."],["g","Na gode, Allah ya kai mu.","Thanks, may God bring us to it."]]},
+
+{t:"Proverbs (part 1)",
+g:{h:"Karin magana — proverbs",p:["Proverbs (karin magana) are a big part of Hausa speech. Using one in the right moment earns real respect.","Introduce one with Kamar yadda ake cewa… — As they say…","Learn the meaning, not just the words: proverbs are about life, patience and wisdom."],
+t:[["Kamar yadda ake cewa…","As they say…","KAH-mar YAD-dah AH-keh CHEH-wah"],["Karin magana","Proverb","kah-RIN mah-GAH-nah"]]},
+w:[["Sannu sannu ba ta hana zuwa","Slowly, slowly still gets you there","SAN-noo SAN-noo bah tah HAH-nah ZOO-wah","Be patient — slow progress is still progress."],["Mai haƙuri yakan dafa dutse","The patient one can cook a stone","mai hah-KOO-ree YAH-kan DAH-fah DOOT-seh","Patience achieves the impossible."],["Hannu da yawa maganin ƙazamar miya","Many hands finish the messy soup","HAN-noo dah YAH-wah mah-GAH-nin kah-ZAH-mar MEE-yah","Teamwork makes hard jobs easy."],["Komai nisan jifa, ƙasa zai faɗo","However far a stone is thrown, it falls to the ground","KOH-mai NEE-san JEE-fah KAH-sah zai FAH-doh","Everything comes back to its roots."],["Ruwa ba ya tsami banza","Water doesn't go sour for nothing","ROO-wah bah yah TSAH-mee BAN-zah","There's a reason behind everything."],["Kamar yadda ake cewa…","As they say…","KAH-mar YAD-dah AH-keh CHEH-wah",""],["Karin magana","Proverb","kah-RIN mah-GAH-nah",""]],
+d:[["g","Hausa tana da wuya. Ban gane komai ba.","Hausa is hard. I don't understand anything."],["b","Kada ki damu. Kamar yadda ake cewa, sannu sannu ba ta hana zuwa.","Don't worry. As they say, slowly still gets you there."],["g","Gaskiya ne. Mai haƙuri yakan dafa dutse.","That's true. The patient one can cook a stone."],["b","Madalla! Kin iya karin magana!","Excellent! You know proverbs!"]]},
+
+{t:"At the doctor's",
+g:{h:"Linking ideas: tun, amma, kuma",p:["Tun means 'since': tun jiya — since yesterday.","Amma means 'but', kuma means 'and / also'. Use them to explain a problem fully.","Na sha magani, amma ciwon bai tafi ba — I took medicine, but the pain hasn't gone."],
+t:[["Tun jiya","Since yesterday","toon JEE-yah"],["Na sha magani, amma…","I took medicine, but…","nah shah mah-GAH-nee AM-mah"],["Kuma","And / also","KOO-mah"]]},
+w:[["Tun jiya","Since yesterday","toon JEE-yah",""],["Ina jin ciwo a nan","It hurts here","ee-nah jin CHEE-woh ah nan",""],["Ciwon bai tafi ba","The pain hasn't gone","CHEE-won bai TAH-fee bah",""],["Na sha magani","I took medicine","nah shah mah-GAH-nee",""],["Gwaji","Test (medical)","GWAH-jee",""],["Sakamako","Result","sah-kah-MAH-koh",""],["Jini","Blood","JEE-nee",""],["Zan rubuta maka magani","I'll prescribe medicine for you (to a man)","zan roo-BOO-tah MAH-kah mah-GAH-nee",""],["Jiki yana ƙara sauƙi","I'm getting better","JEE-kee YAH-nah KAH-rah SOW-kee",""],["Yaya jikin?","How are you feeling now?","YAH-yah jee-KIN","A common follow-up question."]],
+d:[["g","Sannu. Me ke damunka?","Hello. What's troubling you?"],["b","Ina jin ciwon ciki tun jiya.","I've had a stomach ache since yesterday."],["g","Ka sha magani?","Did you take medicine?"],["b","Na sha, amma ciwon bai tafi ba.","I did, but the pain hasn't gone."],["g","To, za mu yi gwaji. Kada ka damu.","Okay, we'll do a test. Don't worry."]]},
+
+{t:"At work",
+g:{h:"An — 'it has been done'",p:["An + action means something was done, without saying who did it: An gama — It's been finished. An biya — It's been paid. An rufe — It's closed.","Ana + action means it's being done: Ana gyara — It's being repaired."],
+t:[["An gama","It's finished","an GAH-mah"],["An biya","It's been paid","an BEE-yah"],["Ana gyara","It's being repaired","AH-nah GYAH-rah"]]},
+w:[["Taro","Meeting","TAH-roh",""],["Za mu yi taro gobe","We'll have a meeting tomorrow","zah moo yee TAH-roh GOH-beh",""],["Shugaba","Boss / leader","SHOO-gah-bah",""],["Abokin aiki","Colleague","ah-BOH-kin AI-kee",""],["An gama","It's finished","an GAH-mah",""],["An biya","It's been paid","an BEE-yah",""],["An rufe","It's closed","an ROO-feh",""],["Hutu","Break / leave","HOO-too",""],["Na kammala aikin","I've completed the work","nah kam-MAH-lah AI-kin",""],["Ka ba ni dama","Give me a chance (to a man)","kah bah nee DAH-mah",""]],
+d:[["b","An gama aikin?","Is the work finished?"],["g","Ee, an gama jiya.","Yes, it was finished yesterday."],["b","Madalla. An biya ma'aikata?","Great. Have the workers been paid?"],["g","Tukuna. Za a biya gobe.","Not yet. They'll be paid tomorrow."],["b","To, mu yi taro bayan haka.","Okay, let's have a meeting after that."]]},
+
+{t:"Emergencies",
+g:{h:"Talking to a group: ku",p:["To give a command to more than one person, use ku: Ku taimaka! — Help (everyone)! Ku gudu! — Run!","In an emergency, short words are best. Shout them clearly."],
+t:[["Ku taimaka!","Help! (to people)","koo tai-MAH-kah"],["Ku gudu!","Run!","koo GOO-doo"],["Ku kira 'yan sanda!","Call the police!","koo KEE-rah yan SAN-dah"]]},
+w:[["Taimako!","Help!","tai-MAH-koh",""],["Ku taimaka!","Help! (to a group)","koo tai-MAH-kah",""],["Wuta!","Fire!","WOO-tah",""],["Ɓarawo!","Thief!","bah-RAH-woh",""],["An yi hatsari","There's been an accident","an yee hat-SAH-ree",""],["Ya ji rauni","He is injured","yah jee ROW-nee",""],["Ku kira 'yan sanda!","Call the police!","koo KEE-rah yan SAN-dah",""],["Ku kawo ruwa!","Bring water!","koo KAH-woh ROO-wah",""],["Ku gudu!","Run!","koo GOO-doo",""],["Kowa yana lafiya?","Is everyone okay?","KOH-wah YAH-nah lah-FEE-yah",""]],
+d:[["b","Ku taimaka! An yi hatsari!","Help! There's been an accident!"],["g","Kowa yana lafiya?","Is everyone okay?"],["b","Mutum ɗaya ya ji rauni.","One person is injured."],["g","Ku kira motar asibiti!","Call an ambulance!"],["b","Na kira. Suna zuwa.","I called. They're coming."]]},
+
+{t:"News & everyday talk",
+g:{h:"Ana cewa — 'people are saying'",p:["Ana cewa… means 'people are saying…' — useful for news and rumours.","Me ke faruwa? — What's happening? A popular way to start a chat.","Farashi means price. Farashin kaya ya tashi — Prices have gone up."],
+t:[["Ana cewa…","People are saying…","AH-nah CHEH-wah"],["Me ke faruwa?","What's happening?","meh keh fah-ROO-wah"],["Farashin kaya ya tashi","Prices have gone up","fah-RAH-shin KAH-yah yah TAH-shee"]]},
+w:[["Labarai","News","lah-bah-RAI",""],["Rediyo","Radio","REH-dee-yoh",""],["Me ke faruwa?","What's happening?","meh keh fah-ROO-wah",""],["Ana cewa…","People are saying…","AH-nah CHEH-wah",""],["Gwamnati","Government","gwam-NAH-tee",""],["Zaɓe","Election","ZAH-beh",""],["Farashi","Price","fah-RAH-shee",""],["Farashin kaya ya tashi","Prices have gone up","fah-RAH-shin KAH-yah yah TAH-shee",""],["Kun ji labarin?","Have you (all) heard the news?","koon jee lah-BAH-rin",""],["Allah ya kyauta","May God make it better","AL-lah yah KYOW-tah","Said about hard situations."]],
+d:[["g","Me ke faruwa? Kun ji labarin?","What's happening? Have you heard the news?"],["b","Ana cewa farashin mai ya tashi.","People are saying fuel prices went up."],["g","Kai! Komai yana tsada yanzu.","Wow! Everything is expensive now."],["b","Gaskiya ne. Allah ya kyauta.","It's true. May God make it better."],["g","Amin.","Amen."]]},
+
+{t:"Making friends",
+g:{h:"Hira — chatting",p:["Hira means a relaxed chat — a big part of social life in the North, often over tea in the evening.","Ka zo mu… — Come, let's…: Ka zo mu sha shayi — Come, let's have tea.","Personal questions about family and marriage are normal and friendly in Hausa culture."],
+t:[["Ka zo mu sha shayi","Come, let's have tea (to a man)","kah zoh moo shah SHAH-yee"],["Na ji daɗin hirarmu","I enjoyed our chat","nah jee dah-DIN hee-RAR-moo"]]},
+w:[["Hira","Chat / conversation","HEE-rah",""],["Ka zo mu sha shayi","Come, let's have tea (to a man)","kah zoh moo shah SHAH-yee",""],["Kana da aure?","Are you married? (to a man)","KAH-nah dah OW-reh","To a woman: Kina da aure?"],["Ina da aure","I'm married","ee-nah dah OW-reh",""],["Ban yi aure ba","I'm not married","ban yee OW-reh bah",""],["Ina zaune a…","I live in…","ee-nah ZOW-neh ah",""],["Na ji daɗin hirarmu","I enjoyed our chat","nah jee dah-DIN hee-RAR-moo",""],["Mu zama abokai","Let's be friends","moo zah-MAH ah-BOH-kai",""],["Ka zo gidana","Come to my house (to a man)","kah zoh gee-DAH-nah",""],["Abota","Friendship","ah-BOH-tah",""]],
+d:[["b","Kin ji daɗin hirarmu?","Did you enjoy our chat?"],["g","Sosai! Mu zama abokai.","Very much! Let's be friends."],["b","Madalla. Ki zo gidana gobe.","Great. Come to my house tomorrow."],["g","Mu sha shayi tare?","We'll have tea together?"],["b","Ee, da ƙosai!","Yes, with bean cakes!"]]},
+
+{t:"Encouragement & advice",
+g:{h:"Kada — 'don't'",p:["Kada (or kar) + ka/ki + action means 'don't': Kada ka karaya — Don't give up (to a man). Kar ki damu — Don't worry (to a woman).","Ka dage — Persevere! Ci gaba — Keep going!"],
+t:[["Kada ka karaya","Don't give up (to a man)","KAH-dah kah kah-RAH-yah"],["Kar ki damu","Don't worry (to a woman)","kar kee DAH-moo"],["Ci gaba","Keep going","chee GAH-bah"]]},
+w:[["Ka dage","Persevere / push on (to a man)","kah DAH-geh",""],["Kada ka karaya","Don't give up (to a man)","KAH-dah kah kah-RAH-yah",""],["Ci gaba","Keep going","chee GAH-bah",""],["Za ka iya","You can do it (to a man)","zah kah EE-yah","To a woman: Za ki iya."],["Ka yi haƙuri","Be patient (to a man)","kah yee hah-KOO-ree",""],["Allah ya taimaka","May God help","AL-lah yah tai-MAH-kah",""],["Sannu da ƙoƙari","Well done for trying","SAN-noo dah KOH-kah-ree",""],["Shawara","Advice","shah-WAH-rah",""],["Ina ba ka shawara","I advise you (to a man)","ee-nah bah kah shah-WAH-rah",""],["Komai yana da lokaci","Everything has its time","KOH-mai YAH-nah dah loh-KAH-chee",""]],
+d:[["g","Na faɗi jarrabawa. Ina baƙin ciki.","I failed the exam. I'm sad."],["b","Kada ki karaya. Za ki iya.","Don't give up. You can do it."],["g","Kana ganin haka?","You think so?"],["b","Tabbas! Ki dage, ki ci gaba.","Definitely! Push on, keep going."],["g","Na gode da shawararka.","Thanks for your advice."]]},
+
+{t:"Dreams & the future",
+g:{h:"Wanting to: ina so in…",p:["Ina so in + action = I want to…: Ina so in zama likita — I want to become a doctor.","Burina shi ne… — My dream is… (buri = ambition).","Nan gaba — in the future."],
+t:[["Ina so in zama likita","I want to become a doctor","ee-nah soh in zah-MAH lee-KEE-tah"],["Burina shi ne…","My dream is…","boo-REE-nah shee neh"],["Nan gaba","In the future","nan GAH-bah"]]},
+w:[["Ina so in…","I want to…","ee-nah soh in",""],["Ina so in zama likita","I want to become a doctor","ee-nah soh in zah-MAH lee-KEE-tah",""],["Buri","Dream / ambition","BOO-ree",""],["Burina shi ne…","My dream is…","boo-REE-nah shee neh",""],["Nan gaba","In the future","nan GAH-bah",""],["Zan yi ƙoƙari","I'll try hard","zan yee KOH-kah-ree",""],["Ina fata","I hope","ee-nah FAH-tah",""],["Ina fata za ka yi nasara","I hope you'll succeed (to a man)","ee-nah FAH-tah zah kah yee nah-SAH-rah",""],["Nasara","Success","nah-SAH-rah",""],["Allah ya cika mana buri","May God fulfil our dreams","AL-lah yah CHEE-kah MAH-nah BOO-ree",""]],
+d:[["b","Mene ne burinki nan gaba?","What's your dream for the future?"],["g","Ina so in zama likita. Kai fa?","I want to become a doctor. And you?"],["b","Ina so in buɗe makaranta.","I want to open a school."],["g","Ina fata za ka yi nasara.","I hope you'll succeed."],["b","Amin. Allah ya cika mana buri.","Amen. May God fulfil our dreams."]]},
+
+{t:"Proverbs (part 2)",
+g:{h:"Using proverbs well",p:["Don't overuse proverbs — one at the right moment is better than five.","Elders love hearing young people use proverbs correctly. It shows respect for the culture.","Today's proverbs are about effort, knowledge and seeing for yourself."],
+t:[["Zomo ba ya kamuwa daga zaune","A rabbit isn't caught by sitting","ZOH-moh bah yah kah-MOO-wah DAH-gah ZOW-neh"],["Gani ya kori ji","Seeing beats hearing","GAH-nee yah KOH-ree jee"]]},
+w:[["Zomo ba ya kamuwa daga zaune","A rabbit isn't caught by sitting","ZOH-moh bah yah kah-MOO-wah DAH-gah ZOW-neh","Success needs action, not just wishing."],["Gani ya kori ji","Seeing beats hearing","GAH-nee yah KOH-ree jee","See for yourself before you believe."],["Rashin sani ya fi dare duhu","Not knowing is darker than night","RAH-shin SAH-nee yah fee DAH-reh DOO-hoo","Knowledge is light."],["Kowa ya ɗebo da zafi, bakinsa","Whoever scoops it hot burns his own mouth","KOH-wah yah DEH-boh dah ZAH-fee bah-KIN-sah","You face the results of your own actions."],["Hankali ya fi kuɗi","Good sense is worth more than money","han-KAH-lee yah fee KOO-dee",""],["Ilimi","Knowledge / education","EE-lee-mee",""],["Ƙoƙari","Effort","KOH-kah-ree",""]],
+d:[["g","Ka ji? Ana cewa Musa ya sayi mota.","You know? People say Musa bought a car."],["b","Gani ya kori ji. Mu je mu gani!","Seeing beats hearing. Let's go and see!"],["g","Ha ha, gaskiya ne. Ya yi ƙoƙari sosai.","Ha ha, that's true. He worked very hard."],["b","Ai zomo ba ya kamuwa daga zaune!","Well, a rabbit isn't caught by sitting!"]]},
+
+{t:"Graduation day",
+g:{h:"Look how far you've come",p:["Sixty days ago you learned Sannu. Now you can greet properly, shop, travel, talk about your feelings, tell stories, give opinions and use proverbs.","Keep using Hausa every day — talk to people, listen to Hausa radio and songs, and don't fear mistakes.","Finish today's quiz, then take the final Advanced test for your full-course certificate."],
+t:[["Na iya Hausa yanzu","I can speak Hausa now","nah EE-yah HOW-sah YAN-zoo"],["Ba zan daina ba","I won't stop","bah zan DAI-nah bah"]]},
+w:[["Na iya Hausa yanzu","I can speak Hausa now","nah EE-yah HOW-sah YAN-zoo",""],["Na gode da koyarwarka","Thank you for teaching me (to a man)","nah GOH-deh dah koh-yar-WAR-kah","To a woman: koyarwarki."],["Ba zan manta ba","I won't forget","bah zan MAN-tah bah",""],["Ba zan daina ba","I won't stop","bah zan DAI-nah bah",""],["Har abada","Forever","har ah-BAH-dah",""],["Sai mun sake haɗuwa","Until we meet again","sigh moon SAH-keh hah-DOO-wah",""],["Allah ya ƙara basira","May God increase your wisdom","AL-lah yah KAH-rah bah-SEE-rah","A blessing for students."],["Murna","Joy / celebration","MOOR-nah",""]],
+d:[["g","Nisi, yau na gama kwana sittin!","Nisi, today I finished sixty days!"],["b","Masha Allah! Yanzu kin iya Hausa.","Wonderful! Now you can speak Hausa."],["g","Na gode da koyarwarka. Ba zan manta ba.","Thank you for teaching me. I won't forget."],["b","Allah ya ƙara basira. Ki ci gaba!","May God increase your wisdom. Keep going!"],["g","Insha Allah, ba zan daina ba!","God willing, I won't stop!"]]}
+);
+
+const PACKS={clinic:{t:"Hausa for the clinic",d:"For nurses, doctors and health workers"},corper:{t:"Corper survival",d:"For NYSC members posted to the North"}};
+const KEY="koyi-hausa-v1";
+let S={xp:0,done:{},streak:0,last:"",known:{},saved:{},day:"",dayXP:0};
+const GOAL=30;
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+function addXP(n){S.xp+=n;const t=today();S.log=S.log||{};S.log[t]=(S.log[t]||0)+n;if(S.day!==t){S.day=t;S.dayXP=0}S.dayXP+=n;if(S.last!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;S.best=Math.max(S.best||0,S.streak)}save();stats()}
+
+const $=q=>document.querySelector(q),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const SPK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>`;
+const MIC=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+const spkBtn=(id,label="Listen")=>`<button class="ibtn" id="${id}">${SPK}<span>${label}</span></button>`;
+const SNAIL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="6"/><path d="M12 13a2.5 2.5 0 1 1 2.5-2.5M3 19h18"/></svg>`;
+const STAR=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+/* audio row: Listen + Slow, wired by wireAud(ha, respelling) */
+const audRow=(label="Listen",extra="")=>`<div class="aud"><button class="ibtn" id="hear">${SPK}<span>${esc(label)}</span></button><button class="ibtn" id="hearS">${SNAIL}<span>Slow</span></button>${extra}</div>`;
+function wireAud(ha,resp){const a=$("#hear"),b=$("#hearS");if(a)a.onclick=e=>{e.stopPropagation();say(ha,resp,a)};if(b)b.onclick=e=>{e.stopPropagation();say(ha,resp,b,true)}}
+let T=null,D=null,SM=null;
+function toast(m){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
+if(window.claude&&claude.use){
+  claude.use("tts").then(x=>T=x).catch(()=>{});
+  claude.use("dictation").then(x=>{D=x;if(D)wireMic()}).catch(()=>{});
+  claude.use("sample").then(x=>SM=x).catch(()=>{});
+}
+/* Teachers. Recorded clips live at audio/<teacher>/<slug>.mp3; list each slug in AUD once its file is uploaded. */
+const TEACH={boy:{n:"Nisi",d:"Learn with a male voice"},girl:{n:G,d:"Learn with a female voice"}};
+const AUD={boy:[],girl:[]};
+const slug=t=>String(t).toLowerCase().replace(/ɓ/g,"b").replace(/ɗ/g,"d").replace(/ƙ/g,"k").replace(/ƴ/g,"y").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g,"").trim().replace(/ +/g,"-");
+function avatar(g){
+  const skin="#8a5a3c",shade="#6e4630";
+  const head=g==="boy"
+    ?`<path d="M30 44 Q30 20 60 20 Q90 20 90 44 Z" fill="#1f2a6b"/><path d="M30 44 h60" stroke="#e6d3ad" stroke-width="3"/><path d="M38 36 l6-8 6 8 6-8 6 8 6-8 6 8 6-8 4 6" stroke="#e6d3ad" stroke-width="2" fill="none"/>`
+    :`<path d="M22 66 Q20 18 60 16 Q100 18 98 66 Q96 40 60 38 Q24 40 22 66 Z" fill="#b5432a"/><path d="M60 14 q14 -6 22 4 q-10 0 -22 6z" fill="#d4664a"/>`;
+  const body=g==="boy"?"#f4ecdc":"#b5432a";
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 120 Q20 88 60 86 Q100 88 102 120 Z" fill="${body}"/>${g==="girl"?`<path d="M22 66 Q18 96 34 104 L40 84 Z M98 66 Q102 96 86 104 L80 84 Z" fill="#b5432a"/>`:""}<rect x="52" y="70" width="16" height="18" fill="${shade}"/><ellipse cx="60" cy="56" rx="26" ry="28" fill="${skin}"/><circle cx="50" cy="56" r="3" fill="#18204a"/><circle cx="70" cy="56" r="3" fill="#18204a"/><path d="M51 68 q9 7 18 0" stroke="#18204a" stroke-width="2.5" fill="none" stroke-linecap="round"/>${head}</svg>`;
+}
+
+function chooseTeacher(after){
+  window.scrollTo(0,0);
+  app.innerHTML=`<div class="head"><h2>Who would you like to learn with?</h2></div>
+  <p class="intro">Your teacher's voice reads every word and phrase. You can change teacher any time from the top of the app.</p>
+  <div class="teach">${Object.entries(TEACH).map(([k,t])=>`<button class="tc" data-t="${k}" aria-pressed="${S.teacher===k}">${avatar(k)}<b>${t.n}</b><span>${t.d}</span></button>`).join("")}</div>`;
+  app.querySelectorAll(".tc").forEach(b=>b.onclick=()=>{S.teacher=b.dataset.t;save();tchip();toast(`Sannu! ${TEACH[S.teacher].n} will be your teacher.`);after()});
+}
+/* say(hausaText, respelling, button) */
+function say(ha,resp,btn,slow,voice){
+  const on=()=>btn&&btn.classList.add("on"),off=()=>btn&&btn.classList.remove("on");
+  const v=voice||S.teacher,sl=slug(ha);
+  if(v&&AUD[v].includes(sl)){
+    try{const a=new Audio(`audio/${v}/${sl}.mp3`);a.preservesPitch=true;a.playbackRate=slow?.7:1;
+      on();a.onended=off;a.onerror=()=>{off();tts()};a.play().catch(()=>{off();tts()});return}catch(e){}
+  }
+  tts();
+  function tts(){
+  const plain=String(resp||ha).toLowerCase().replace(/-/g,slow?" ":"");
+  const rt=slow?.7:.9;
+  if(T){on();T.speak(ha,Object.assign({language:"ha",rate:rt},voice?{voice:voice==="boy"?"rounded":"airy"}:{})).catch(e=>{if(e&&e.code==="not_granted"){T=null;return browserSay()}return T.speak(plain,{language:"en",rate:rt})}).catch(()=>{}).finally(off);return}
+  browserSay();
+  function browserSay(){
+    if(!("speechSynthesis" in window)){toast("Audio isn't available here. Open this page in Chrome to hear words.");return}
+    try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),hv=vs.find(v=>/^ha/i.test(v.lang));
+      const u=new SpeechSynthesisUtterance(hv?ha:plain);u.rate=slow?.55:.85;if(hv){u.voice=hv;u.lang=hv.lang}else u.lang="en-US";
+      u.onstart=on;u.onend=off;u.onerror=off;speechSynthesis.speak(u)}catch(e){toast("Audio isn't available here.")}
+  }
+  }
+}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=u=>Math.round(100*(S.done[u.id]||0)/u.w.length);
+let view="home";
+function toggleSave(k){if(S.saved[k])delete S.saved[k];else S.saved[k]=1;save()}
+
+function lesson(u,i){
+  if(i===0)window.scrollTo(0,0);
+  const w=u.w[i],last=i===u.w.length-1;
+  app.innerHTML=`<div class="head"><button class="back">← All units</button><h2>${u.t}</h2></div>
+  <div class="stage"><div class="card"><div class="hw">${w[0]}</div><div class="en">${w[1]}</div><div class="say">Say it: ${w[2]}</div>${audRow(w[4]?"Hear: "+w[4][0]:"Listen",u.id==="sounds"?"":`<button class="ibtn" id="sv">${STAR}<span>${S.saved[w[0]]?"Saved":"Save"}</span></button>`)}${w[3]?`<p class="note">${w[3]}</p>`:""}</div>
+  <div class="ctl">${i>0?`<button class="btn" id="prev">Back</button>`:""}<button class="btn fill" id="next">${last?"Finish unit ✓":"Got it — next"}</button><span class="count">${i+1} / ${u.w.length}</span></div></div>`;
+  $(".back").onclick=home;
+  w[4]?wireAud(w[4][0],w[4][1]):wireAud(w[0],w[2]);
+  const sv=$("#sv");if(sv){sv.classList.toggle("saved",!!S.saved[w[0]]);sv.onclick=()=>{toggleSave(w[0]);sv.classList.toggle("saved",!!S.saved[w[0]]);sv.querySelector("span").textContent=S.saved[w[0]]?"Saved":"Save"}}
+  if(i>0)$("#prev").onclick=()=>lesson(u,i-1);
+  $("#next").onclick=()=>{
+    if((S.done[u.id]||0)<=i){S.done[u.id]=i+1;if(u.id!=="sounds")S.known[w[0]]=1;addXP(5)}
+    last?done(u):lesson(u,i+1)};
+}
+function done(u){
+  app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">Madalla!</div><div class="en">Excellent — you finished “${u.t}”.</div><p class="tip">Lock it in with a quick quiz.</p></div>
+  <div class="ctl"><button class="btn red" id="q">Quiz this unit</button><button class="btn" id="h">Back to units</button></div></div>`;
+  $("#q").onclick=()=>{tab("quiz");quiz(u.id==="sounds"?U[1]:u)};$("#h").onclick=home;
+}
+
+const teach=U.filter(u=>u.id!=="sounds");
+function picker(title,txt,go){
+  const sw=teach.flatMap(u=>u.w).filter(w=>S.saved[w[0]]);
+  app.innerHTML=`<div class="head"><button class="back" id="pbk">← Practice</button><h2>${title}</h2></div><p class="intro">${txt}</p>
+  <div class="pick"><button class="chip" aria-pressed="true" data-i="all">All units</button><button class="chip" aria-pressed="false" data-i="saved">My saved words (${sw.length})</button>${Object.entries(PACKS).map(([k,p])=>`<button class="chip" aria-pressed="false" data-i="p:${k}">${p.t} (all)</button>`).join("")}${teach.map((u,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${u.t}</button>`).join("")}</div>
+  <div class="ctl" style="margin-top:0"><button class="btn red" id="go">Start</button></div>`;
+  let sel="all";$("#pbk").onclick=()=>tab("practice");
+  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{sel=c.dataset.i;app.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c))});
+  $("#go").onclick=()=>{
+    if(sel==="saved"){if(sw.length<(go===quiz?4:1)){toast(go===quiz?"Save at least 4 words to make a quiz. Tap Save on any lesson card.":"No saved words yet. Tap Save on any lesson card.");return}return go({t:"My saved words",w:sw})}
+    if(sel.startsWith("p:")){const k=sel.slice(2);return go({t:PACKS[k].t,w:teach.filter(u=>u.pack===k).flatMap(u=>u.w)})}
+    go(sel==="all"?{t:"All units",w:teach.flatMap(u=>u.w)}:teach[sel])};
+}
+function cardsPick(){picker("Flashcards","Tap a card to flip it. Cards you mark “Again” come back later in the deck.",cards)}
+function quizPick(){picker("Quiz","Ten questions, both directions. Each correct answer earns 10 XP.",quiz)}
+
+function cards(u){
+  let deck=shuf(u.w),flipped=false,seen=0;
+  const show=()=>{
+    if(!deck.length){app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">Yauwa!</div><div class="en">Deck complete — ${seen} cards reviewed.</div></div><div class="ctl"><button class="btn fill" id="r">Go again</button><button class="btn" id="b">Choose another deck</button></div></div>`;$("#r").onclick=()=>cards(u);$("#b").onclick=cardsPick;return}
+    const w=deck[0];
+    app.innerHTML=`<div class="head"><button class="back">← Decks</button><h2>${u.t}</h2></div>
+    <div class="stage"><div class="card flip" id="c" role="button" tabindex="0">${flipped?`<div class="en">${w[1]}</div><div class="say">${w[2]}</div>${w[3]?`<p class="note">${w[3]}</p>`:""}`:`<div class="hw">${w[0]}</div><p class="tip">Tap the card to see the meaning</p>`}${audRow()}</div>
+    <div class="ctl">${flipped?`<button class="btn" id="again">Again</button><button class="btn fill" id="know">I knew it</button>`:`<button class="btn fill" id="fl">Flip</button>`}<span class="count">${deck.length} left</span></div></div>`;
+    $(".back").onclick=cardsPick;
+    const flip=()=>{flipped=!flipped;show()};
+    $("#c").onclick=e=>{if(!e.target.closest(".ibtn"))flip()};
+    wireAud(w[0],w[2]);$("#c").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+    if(flipped){$("#again").onclick=()=>{deck.push(deck.shift());flipped=false;seen++;show()};
+      $("#know").onclick=()=>{S.known[w[0]]=1;deck.shift();flipped=false;seen++;addXP(2);show()}}
+    else $("#fl").onclick=flip;
+  };show();
+}
+
+function quiz(u){
+  const pool=u.w,qs=shuf(pool).slice(0,Math.min(10,pool.length)).map(w=>{
+    const toEn=Math.random()<.5,a=toEn?1:0,others=shuf(pool.filter(x=>x!==w)).slice(0,3);
+    return{p:toEn?w[0]:w[1],ask:toEn?"What does this mean?":"How do you say this in Hausa?",ans:w[a],opts:shuf([w,...others]).map(x=>x[a]),w,hw:toEn}});
+  let n=0,score=0;
+  const show=()=>{
+    if(n===qs.length){S.qz=(S.qz||0)+1;save();const g=score/qs.length;app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">${score}/${qs.length}</div><div class="en">${g>=.8?"Madalla! Excellent work.":g>=.5?"Da kyau — good effort. Keep practising.":"Sannu da ƙoƙari — well tried! Review the unit and try again."}</div></div><div class="ctl"><button class="btn fill" id="r">Try again</button><button class="btn" id="b">Another quiz</button></div></div>`;$("#r").onclick=()=>quiz(u);$("#b").onclick=quizPick;return}
+    const q=qs[n];
+    app.innerHTML=`<div class="head"><button class="back">← Quizzes</button><h2>${u.t}</h2></div>
+    <div class="stage"><div class="card"><p class="tip" style="margin:0">${q.ask}</p><div class="${q.hw?"hw":"hw"}" style="${q.hw?"":"font-size:clamp(28px,6vw,44px)"}">${q.p}</div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><p class="note" id="fb" hidden></p><span id="fbs" hidden>${audRow()}</span></div>
+    <div class="ctl"><button class="btn fill" id="nx" hidden>Next</button><span class="count">Question ${n+1} / ${qs.length} · Score ${score}</span></div></div>`;
+    $(".back").onclick=quizPick;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=q.opts[b.dataset.i]===q.ans;
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(q.opts[x.dataset.i]===q.ans)x.classList.add("right")});
+      if(!ok)b.classList.add("wrong");else{score++;S.known[q.w[0]]=1;addXP(10)}
+      const fb=$("#fb");fb.hidden=false;fb.textContent=(ok?"Daidai! Correct. ":"Not quite. ")+`${q.w[0]} = ${q.w[1]} (${q.w[2]})`;
+      $("#fbs").hidden=false;wireAud(q.w[0],q.w[2]);
+      const nx=$("#nx");nx.hidden=false;nx.focus();nx.onclick=()=>{n++;show()};
+    });
+  };show();
+}
+/* ---------- 60-day course ---------- */
+const LEVELS=[
+{k:"beg",t:"Beginner",d:"Days 1–20 · sounds, greetings and your first sentences",from:1,to:20},
+{k:"int",t:"Intermediate",d:"Days 21–40 · daily life and longer conversations",from:21,to:40},
+{k:"adv",t:"Advanced",d:"Days 41–60 · real conversations, culture and proverbs",from:41,to:60}];
+const PLAN={15:{l:1,t:"15 minutes a day",d:"1 lesson a day · about 60 days"},30:{l:2,t:"30 minutes a day",d:"2 lessons a day · about 30 days"},60:{l:4,t:"1 hour a day",d:"4 lessons a day · about 15 days"}};
+S.cdone=S.cdone||{};S.lvl=S.lvl||{};
+const nextDay=()=>{for(const L of LEVELS){if(S.lvl[L.k])continue;const end=Math.min(L.to,DAYS.length);for(let n=L.from;n<=end;n++)if(!S.cdone[n])return n;return end+1}return 61};
+const todayN=()=>S.tday&&S.tday.date===today()?S.tday.n:0;
+const unlocked=n=>{const L=lvlOf(n);if(n===L.from)return L.from===1||!!S.lvl[LEVELS[LEVELS.indexOf(L)-1].k];return !!S.cdone[n-1]||!!S.lvl[L.k]};
+const pendingTest=()=>LEVELS.find(L=>!S.lvl[L.k]&&L.to<=DAYS.length&&S.cdone[L.to]);
+const lvlOf=n=>LEVELS.find(l=>n>=l.from&&n<=l.to);
+const fill=s=>String(s).replace(/\{G\}/g,G);
+
+function choosePlan(after){
+  window.scrollTo(0,0);
+  app.innerHTML=`<div class="head"><h2>How much time can you give each day?</h2></div>
+  <p class="intro">Pick what fits your life. You can change it any time — the course is the same, only the pace changes.</p>
+  <div class="plans">${Object.entries(PLAN).map(([k,p])=>`<button class="tc plan" data-p="${k}" aria-pressed="${S.plan==k}"><b>${p.t}</b><span>${p.d}</span></button>`).join("")}</div>`;
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.plan=+b.dataset.p;save();stats();after()});
+}
+
+const STEPS=["Words","Grammar","Dialogue","Practice"];
+function dayHead(n,step){
+  return `<div class="head"><button class="back" id="bk">← Course</button><h2>Day ${n} · ${lvlOf(n).t}</h2></div>
+  <ol class="steps">${STEPS.map((s,i)=>`<li class="${i+1<step?"done":i+1===step?"cur":""}">${s}</li>`).join("")}</ol>`;
+}
+function dayView(n,step,i=0){
+  const D=DAYS[n-1];
+  if(step===0||step===2||step===3||(step===1&&i===0))window.scrollTo(0,0);
+  if(step===0){
+    app.innerHTML=dayHead(n,0)+`<div class="stage"><div class="card"><span class="tip">Day ${n} of 60</span><div class="hw">${D.t}</div>
+    <ul class="what"><li><b>${D.w.length} new words</b> with your teacher's voice</li><li><b>Grammar:</b> ${D.g.h}</li><li><b>Dialogue:</b> Nisi and ${G} talk</li><li><b>Practice quiz</b> to lock it in</li></ul>
+    <p class="tip">About 15 minutes</p></div><div class="ctl"><button class="btn fill" id="st">Start lesson</button></div></div>`;
+    $("#bk").onclick=course;$("#st").onclick=()=>dayView(n,1,0);return;
+  }
+  if(step===1){
+    const w=D.w[i],last=i===D.w.length-1;
+    app.innerHTML=dayHead(n,1)+`<div class="stage"><div class="card"><div class="hw">${w[0]}</div><div class="en">${w[1]}</div><div class="say">Say it: ${w[2]}</div>
+    ${audRow("Listen",`<button class="ibtn" id="sv">${STAR}<span>${S.saved[w[0]]?"Saved":"Save"}</span></button>`)}${w[3]?`<p class="note">${w[3]}</p>`:""}</div>
+    <div class="ctl">${i>0?`<button class="btn" id="pv">Back</button>`:""}<button class="btn fill" id="nx">${last?"On to grammar":"Got it — next"}</button><span class="count">${i+1} / ${D.w.length}</span></div></div>`;
+    $("#bk").onclick=course;wireAud(w[0],w[2]);
+    const sv=$("#sv");sv.classList.toggle("saved",!!S.saved[w[0]]);sv.onclick=()=>{toggleSave(w[0]);sv.classList.toggle("saved",!!S.saved[w[0]]);sv.querySelector("span").textContent=S.saved[w[0]]?"Saved":"Save"};
+    if(i>0)$("#pv").onclick=()=>dayView(n,1,i-1);
+    $("#nx").onclick=()=>{if(!S.known[w[0]]){S.known[w[0]]=1;addXP(5)}last?dayView(n,2):dayView(n,1,i+1)};
+    return;
+  }
+  if(step===2){
+    const g=D.g;
+    app.innerHTML=dayHead(n,2)+`<div class="stage"><div class="card gram"><span class="tip">Grammar</span><h3 class="gh">${g.h}</h3>${g.p.map(p=>`<p>${p}</p>`).join("")}
+    <div class="gtab">${g.t.map((r,j)=>`<div class="gr"><div><b>${r[0]}</b><span>${r[1]}</span></div><button class="ibtn sm" data-j="${j}" aria-label="Listen to ${r[0]}">${SPK}</button></div>`).join("")}</div></div>
+    <div class="ctl"><button class="btn" id="pv">Back</button><button class="btn fill" id="nx">On to the dialogue</button></div></div>`;
+    $("#bk").onclick=course;$("#pv").onclick=()=>dayView(n,1,D.w.length-1);$("#nx").onclick=()=>dayView(n,3);
+    app.querySelectorAll(".gr .ibtn").forEach(b=>b.onclick=()=>{const r=g.t[b.dataset.j];say(r[0],r[2],b)});
+    return;
+  }
+  if(step===3){
+    let hide=false;
+    const draw=()=>{
+      app.innerHTML=dayHead(n,3)+`<div class="stage"><div class="card dlg"><div class="dh"><span class="tip">Dialogue · tap a line to hear it</span><button class="chip" id="hd" aria-pressed="${hide}">Hide English</button></div>
+      ${D.d.map((l,j)=>`<button class="bub ${l[0]}" data-j="${j}">${l[0]==="b"?avatar("boy"):avatar("girl")}<span class="bt"><small>${l[0]==="b"?"Nisi":G}</small><b>${fill(l[1])}</b>${hide?"":`<span>${fill(l[2])}</span>`}</span></button>`).join("")}</div>
+      <div class="ctl"><button class="btn" id="pv">Back</button><button class="btn fill" id="nx">Practice quiz</button></div></div>`;
+      $("#bk").onclick=course;$("#pv").onclick=()=>dayView(n,2);$("#nx").onclick=()=>dayView(n,4);
+      $("#hd").onclick=()=>{hide=!hide;draw()};
+      app.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{const l=D.d[b.dataset.j];say(fill(l[1]),null,b,false,l[0]==="b"?"boy":"girl")});
+    };draw();return;
+  }
+  if(step===4){
+    const prev=DAYS.slice(0,n-1).flatMap(x=>x.w);
+    const items=shuf(D.w).slice(0,8).concat(shuf(prev).slice(0,n>1?2:0));
+    runQuiz(items,D.w.concat(prev),dayHead(n,4),course,(sc,tot)=>dayDone(n,sc,tot));
+  }
+}
+function dayDone(n,sc,tot){
+  window.scrollTo(0,0);
+  const first=!S.cdone[n];
+  if(first){S.cdone[n]=1;S.tday={date:today(),n:todayN()+1};addXP(20)}else save();stats();
+  const goal=PLAN[S.plan].l,tn=todayN(),L=lvlOf(n),needTest=n===L.to&&!S.lvl[L.k],more=n<DAYS.length&&unlocked(n+1);
+  app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">Madalla!</div><div class="en">Day ${n} complete · ${sc}/${tot} in practice</div>
+  <p class="tip">${first?"+20 XP · ":""}Today: ${Math.min(tn,goal)} of ${goal} lesson${goal>1?"s":""}${tn>=goal?" — daily goal reached!":""}</p></div>
+  <div class="ctl">${needTest?`<button class="btn red" id="lt">Take the ${L.t} level test</button>`:more?`<button class="btn fill" id="nd">${tn>=goal?"Keep going: ":"Next: "}Day ${n+1}</button>`:""}<button class="btn" id="ch">Course home</button></div></div>`;
+  const nd=$("#nd");if(nd)nd.onclick=()=>dayView(n+1,0);
+  const lt=$("#lt");if(lt)lt.onclick=()=>levelTest(L);
+  $("#ch").onclick=course;
+}
+/* generic quiz: items to ask, pool for wrong options */
+function runQuiz(items,pool,head,onBack,onEnd){
+  const qs=items.map(w=>{const toEn=Math.random()<.5,a=toEn?1:0,others=shuf(pool.filter(x=>x[a]!==w[a])).slice(0,3);
+    return{p:toEn?w[0]:w[1],ask:toEn?"What does this mean?":"How do you say this in Hausa?",ans:w[a],opts:shuf([w,...others]).map(x=>x[a]),w,toEn}});
+  let k=0,score=0;
+  const show=()=>{
+    if(k===qs.length){S.qz=(S.qz||0)+1;save();return onEnd(score,qs.length)}
+    const q=qs[k];
+    app.innerHTML=head+`<div class="stage"><div class="card"><p class="tip" style="margin:0">${q.ask}</p><div class="hw" style="${q.toEn?"":"font-size:clamp(26px,6vw,40px)"}">${q.p}</div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><p class="note" id="fb" hidden></p><span id="fbs" hidden>${audRow()}</span></div>
+    <div class="ctl"><button class="btn fill" id="qn" hidden>Next</button><span class="count">Question ${k+1} / ${qs.length} · Score ${score}</span></div></div>`;
+    const bk=$("#bk");if(bk)bk.onclick=onBack;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=q.opts[b.dataset.i]===q.ans;
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(q.opts[x.dataset.i]===q.ans)x.classList.add("right")});
+      if(ok){score++;addXP(10)}else b.classList.add("wrong");
+      const fb=$("#fb");fb.hidden=false;fb.textContent=(ok?"Daidai! Correct. ":"Not quite. ")+`${q.w[0]} = ${q.w[1]} (${q.w[2]})`;
+      $("#fbs").hidden=false;wireAud(q.w[0],q.w[2]);
+      const nx=$("#qn");nx.hidden=false;nx.focus();nx.onclick=()=>{k++;show()};
+    });
+  };show();
+}
+function levelTest(L,testOut){
+  window.scrollTo(0,0);
+  const pool=DAYS.slice(L.from-1,L.to).flatMap(d=>d.w);
+  const head=`<div class="head"><button class="back" id="bk">← Course</button><h2>${L.t} level test</h2></div><p class="intro">${testOut?"Know some Hausa already? Pass this test to skip straight to Intermediate. ":""}20 questions from Days ${L.from}–${L.to}. Score 14 or more to pass.</p>`;
+  runQuiz(shuf(pool).slice(0,20),pool,head,course,(sc,tot)=>{
+    window.scrollTo(0,0);
+    const pass=sc/tot>=.7,nxt=LEVELS[LEVELS.indexOf(L)+1];
+    if(pass){S.lvl[L.k]=1;addXP(100)}
+    app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">${sc}/${tot}</div><div class="en">${pass?`You passed the ${L.t} level!`:"Not yet — you need 14 to pass."}</div><p class="tip">${pass?`+100 XP.${nxt?" "+nxt.t+" is now unlocked.":""}`:"Review a few days, then try again. Sannu da ƙoƙari!"}</p></div>
+    <div class="ctl">${pass?`<button class="btn red" id="ce">Get my certificate</button>`:`<button class="btn fill" id="ag">Try again</button>`}<button class="btn" id="ch">Course home</button></div></div>`;
+    const ce=$("#ce");if(ce)ce.onclick=()=>certificate(L);const ag=$("#ag");if(ag)ag.onclick=()=>levelTest(L,testOut);$("#ch").onclick=course;
+  });
+}
+function certificate(L){
+  window.scrollTo(0,0);
+  const draw=()=>{
+    app.innerHTML=`<div class="head"><button class="back" id="bk">← Course</button><h2>Your certificate</h2></div>
+    <label for="nm">Name on the certificate</label><div class="ctl" style="margin:6px 0 16px"><input id="nm" class="inp" maxlength="40" placeholder="Your full name"><button class="btn red" id="ok">Update</button></div>
+    <div class="cert"><span class="tag">Koyi Hausa</span><p>Certificate of completion</p><h3 id="cn"></h3><p>${L.k==="adv"?"has completed the <b>full 60-day course</b>":"has completed the <b>"+L.t+" level</b> of the 60-day course"}<br>Koyi Hausa cikin kwana 60</p><p class="tip" id="cd"></p><div class="seal">★</div></div>
+    <p class="small">Take a screenshot to share it on WhatsApp or TikTok.</p>`;
+    $("#nm").value=S.name||"";$("#cn").textContent=S.name||"Your name";
+    $("#cd").textContent=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+    $("#ok").onclick=()=>{S.name=$("#nm").value.trim();save();$("#cn").textContent=S.name||"Your name"};
+    $("#bk").onclick=course;
+  };draw();
+}
+/* ---------- Recording script ---------- */
+const PARTS=[{k:"beg",t:"Beginner (Days 1–20)",p:"B"},{k:"int",t:"Intermediate (Days 21–40)",p:"I"},{k:"adv",t:"Advanced (Days 41–60)",p:"A"},{k:"top",t:"Topics & special packs",p:"T"}];
+function scriptText(part){
+  const P=PARTS.find(x=>x.k===part);let n=0,dn=0;
+  const out=["KOYI HAUSA — RECORDING SCRIPT: "+P.t.toUpperCase(),"How to record: quiet room, phone a hand's length from your mouth. Say the NUMBER, then the Hausa clearly at normal speed, then pause 2 seconds. Only read the Hausa — the English is just to help you. If you make a mistake, say the number again and repeat.",""];
+  const seen=new Set(),add=(ha,en)=>{if(seen.has(slug(ha)))return;seen.add(slug(ha));n++;out.push(P.p+String(n).padStart(3,"0")+". "+ha+"   ("+en+")")};
+  out.push("PART 1 — WORDS: "+TEACH.boy.n.toUpperCase()+" AND "+G.toUpperCase()+" BOTH RECORD ALL OF THESE","");
+  if(part==="top"){U.forEach(u=>{out.push("— "+(u.pack?PACKS[u.pack].t+": ":"")+u.t+" —");u.w.forEach(w=>add(w[4]?w[4][0]:w[0],w[1]));out.push("")});return {txt:out.join("\n"),n}}
+  const L=LEVELS.find(x=>x.k===part),days=DAYS.slice(L.from-1,L.to);
+  days.forEach((D,i)=>{out.push("— Day "+(L.from+i)+": "+D.t+" —");D.w.forEach(w=>add(w[0],w[1]));D.g.t.forEach(r=>add(r[0],r[1]));out.push("")});
+  out.push("PART 2 — DIALOGUES","Each speaker reads ONLY their own lines ("+TEACH.boy.n.toUpperCase()+" or "+G.toUpperCase()+"). Read them like a real conversation.","");
+  days.forEach((D,i)=>{out.push("— Day "+(L.from+i)+" dialogue —");D.d.forEach(l=>{dn++;out.push(P.p+"D"+String(dn).padStart(3,"0")+". "+(l[0]==="b"?TEACH.boy.n:G).toUpperCase()+": "+fill(l[1])+"   ("+fill(l[2])+")")});out.push("")});
+  return {txt:out.join("\n"),n,dn};
+}
+function script(part="beg"){
+  window.scrollTo(0,0);
+  const {txt,n,dn}=scriptText(part);
+  app.innerHTML=`<div class="head"><button class="back">← Home</button><h2>Recording script</h2></div>
+  <p class="intro">Send one part at a time to both speakers — ${TEACH.boy.n} and ${G}. Both record every word; in the dialogues, each reads only their own lines. When the recordings come back, the numbers tell us which clip belongs to which word.</p>
+  <div class="pick">${PARTS.map(p=>`<button class="chip" data-pt="${p.k}" aria-pressed="${p.k===part}">${p.t}</button>`).join("")}</div>
+  <p class="tip">${n} words${dn?` + ${dn} dialogue lines`:""}</p>
+  <div class="ctl" style="margin:0 0 14px"><button class="btn red" id="cp">Copy this part</button></div>
+  <textarea id="st" rows="18" readonly style="font-size:15px"></textarea>`;
+  $("#st").value=txt;$(".back").onclick=home;
+  app.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>script(b.dataset.pt));
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("Copied — paste it into WhatsApp.")}catch(e){const t=$("#st");t.focus();t.select();toast("Text selected — long-press and choose Copy.")}};
+}
+/* ---------- Translator ---------- */
+let dir="en",H=[],busy=false,micOn=false,base="";
+try{H=JSON.parse(localStorage.getItem(KEY+"-tr"))||[]}catch(e){}
+function translator(){
+  const from=dir==="en"?"English":"Hausa",to=dir==="en"?"Hausa":"English";
+  app.innerHTML=`<div class="head"><h2>Translator</h2></div>
+  <div class="stage"><div class="dir"><button class="chip" data-d="en" aria-pressed="${dir==="en"}">English → Hausa</button><button class="chip" data-d="ha" aria-pressed="${dir==="ha"}">Hausa → English</button></div>
+  <div class="card"><label for="src">${from}</label>
+  <textarea id="src" rows="3" placeholder="${dir==="en"?"e.g. Where is the market?":"e.g. Ina kasuwa take?"}"></textarea>
+  <div class="ctl" style="margin-top:4px"><button class="ibtn" id="mic">${MIC}<span>Speak</span></button><button class="btn red" id="go">Translate to ${to}</button></div>
+  <div class="res" id="res" hidden><label>${to}</label><div class="hw" id="o1"></div><div class="say" id="o2"></div><p class="note" id="o3"></p>${spkBtn("oh","Hear the Hausa")}</div></div></div>
+  ${H.length?`<h3 style="margin-top:28px;font-size:22px">Recent</h3><ul class="hist">${H.map((h,i)=>`<li><div><b>${esc(h.ha)}</b><span>${esc(h.en)}</span></div><button class="ibtn" data-h="${i}" aria-label="Hear ${esc(h.ha)}">${SPK}</button></li>`).join("")}</ul>`:""}
+  <p class="small">Translations are made by Claude and are usually good, but check important messages with a native speaker. Voice input understands English best; for Hausa, typing is more reliable.</p>`;
+  app.querySelectorAll(".dir .chip").forEach(c=>c.onclick=()=>{dir=c.dataset.d;translator()});
+  app.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const h=H[b.dataset.h];say(h.ha,h.pr,b)});
+  $("#go").onclick=run;
+  $("#src").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}};
+  $("#mic").onclick=micClick;
+}
+function micClick(){
+  const b=$("#mic");
+  if(!D){toast("Voice input works in Chrome or the Claude desktop app. You can type here instead.");return}
+  if(micOn){D.stop().catch(()=>{});return}
+  base=$("#src").value.trim();
+  D.start().catch(e=>{if(e&&e.code==="not_granted"){D=null;toast("Microphone not allowed — you can type instead.")}});
+}
+function wireMic(){
+  D.onPartial(({text})=>{const s=$("#src");if(s)s.value=(base?base+" ":"")+text});
+  D.onFinal(({text})=>{base=(base?base+" ":"")+text;const s=$("#src");if(s)s.value=base});
+  D.onState(({state})=>{micOn=state==="listening";const b=$("#mic");if(b){b.classList.toggle("on",micOn);b.querySelector("span").textContent=micOn?"Stop":"Speak"}
+    if(!micOn&&$("#src")&&$("#src").value.trim()&&view==="tr")run()});
+}
+async function run(){
+  const s=$("#src"),text=s.value.trim();if(!text||busy)return;
+  if(!SM){toast("The translator needs the Claude app or claude.ai, signed in.");return}
+  const from=dir==="en"?"English":"Hausa",to=dir==="en"?"Hausa":"English";
+  busy=true;const go=$("#go");go.disabled=true;go.textContent="Translating…";
+  const prompt=`You are a careful English–Hausa translator helping a beginner learner. Translate the text below from ${from} to ${to}. Use standard (Kano) Hausa with correct hooked letters (ɓ ɗ ƙ) and 'y where needed. If the input is not ${from}, still translate it as best you can.
+Reply with ONLY a JSON object, no other text:
+{"translation":"the ${to} text","hausa":"the Hausa side (the translation if target is Hausa, else the original)","pronunciation":"simple English-style respelling of the Hausa side, syllables joined by hyphens, stressed syllable in CAPITALS","note":"one short helpful sentence for a learner (e.g. male/female forms, politeness, literal meaning), or empty"}
+
+Text:
+${text}`;
+  try{
+    const r=await SM(prompt,{modelTier:"default"});
+    const m=(r.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:r.text);
+    $("#res").hidden=false;$("#o1").textContent=j.translation||"";$("#o2").textContent=j.pronunciation?"Say it: "+j.pronunciation:"";
+    $("#o3").textContent=j.note||"";$("#o3").hidden=!j.note;
+    const ha=j.hausa||(dir==="en"?j.translation:text),en=dir==="en"?text:j.translation;
+    $("#oh").onclick=e=>say(ha,j.pronunciation,e.currentTarget);
+    H=[{ha,en,pr:j.pronunciation||""},...H.filter(h=>h.ha!==ha)].slice(0,8);
+    try{localStorage.setItem(KEY+"-tr",JSON.stringify(H))}catch(e){}
+    addXP(1);
+  }catch(e){
+    toast(e&&e.code==="rate_limited"?"Too many requests — wait a moment and try again.":e&&e.code==="not_granted"?"Translator permission was declined.":"Couldn't translate that. Please try again.");
+  }finally{busy=false;const g=$("#go");if(g){g.disabled=false;g.textContent="Translate to "+to}}
+}
+/* ---------- Icons ---------- */
+const IP={home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7",
+target:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
+translate:"M3 5h10M8 3v2M5 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8M13 21l4-10 4 10M14.5 17h5",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",
+flame:"M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 3 1-3 1-5 1-8z",bolt:"M13 2L4 14h7l-1 8 9-12h-7z",chev:"M6 9l6 6 6-6",arrow:"M5 12h14M13 6l6 6-6 6",
+play:"M7 4l13 8-13 8z",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",cards:"M4 7h12v13H4zM8 4h12v13",
+quiz:"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z",ear:"M7 10a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0M10 10a2 2 0 0 1 4 0",
+heart:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",trophy:"M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6",
+calendar:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",compass:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9l-2 5-4 1 2-5z",bowl:"M3 11h18a9 9 0 0 1-18 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4",
+people:"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M17 15c2 0 4 2 4 5",palette:"M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 2 0 3 0a4 4 0 0 0 4-4c0-5-4-9-9-9zM8 10h.01M12 7h.01M16 10h.01",
+person:"M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5 9h14M12 9v6M9 22l3-7 3 7",hash:"M9 4L7 20M17 4l-2 16M4 9h16M3 15h16",chat:"M4 5h16v11H9l-5 4z",
+check:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6",wave:"M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2",cross:"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+bag:"M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",lock:"M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",award:"M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 22l5-3 5 3-1.5-8",
+script:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",spark:"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6",
+clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",leaf:"M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7",pot:"M4 10h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3",tick:"M5 12l5 5 9-10"};
+const ic=(n,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IP[n]}"/></svg>`;
+const HUE={teal:"#16756a",gold:"#c58f2c",clay:"#c0582f",plum:"#6b4a8a",sky:"#2f6f9f",leaf:"#3d8a52",rose:"#b84a62"};
+const UI={sounds:["wave","sky"],greet:["chat","teal"],basic:["check","gold"],num:["hash","plum"],fam:["people","clay"],food:["bowl","leaf"],col:["palette","rose"],body:["person","sky"],days:["calendar","gold"],dir:["compass","teal"],mkt:["bag","gold"],veg:["leaf","teal"],cook:["pot","clay"]};
+const uIcon=u=>{const d=UI[u.id]||(u.pack==="clinic"?["cross",["rose","teal","sky","plum","leaf","clay"][+u.id.slice(1)-1]]:["bag",["gold","clay","leaf","sky","plum","rose","teal"][+u.id.slice(1)-1]]);return `<span class="uic" style="background:${HUE[d[1]]}">${ic(d[0])}</span>`};
+const LVC=["#16756a","#c58f2c","#6b4a8a"];
+
+/* ---------- Shell ---------- */
+const TITLES={home:"Koyi Hausa",learn:"Learn",practice:"Practice",tr:"Translate",me:"Me"};
+function tab(v){view=v;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v||(v==="cards"||v==="quiz")&&b.dataset.v==="practice"));
+  $("#ttl").textContent=TITLES[v]||"Koyi Hausa";
+  ({home:course,learn:home,practice,tr:translator,me,cards:cardsPick,quiz:quizPick})[v]();
+  app.classList.remove("view");void app.offsetWidth;app.classList.add("view");window.scrollTo(0,0)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.v));
+function stats(){const s=$("#streak"),x=$("#xp");if(s)s.textContent=S.streak||0;if(x)x.textContent=S.xp||0}
+function tchip(){const b=$("#tch");if(!S.teacher){b.hidden=true;return}b.hidden=false;b.innerHTML=avatar(S.teacher);b.setAttribute("aria-label","Teacher: "+TEACH[S.teacher].n+". Change teacher")}
+const greeting=()=>{const h=new Date().getHours();return h<12?["Barka da safiya","Good morning"]:h<16?["Barka da rana","Good afternoon"]:["Barka da yamma","Good evening"]};
+const curLevel=()=>{const L=LEVELS.find(l=>!S.lvl[l.k]);return L?L.t:"Graduate"};
+
+/* ---------- Home ---------- */
+function course(){
+  if(!S.plan)return choosePlan(course);
+  $("#ttl").textContent="Koyi Hausa";
+  const nd=nextDay(),doneN=Object.keys(S.cdone).length,goal=PLAN[S.plan].l,tn=todayN(),pt=pendingTest(),[gh,ge]=greeting();
+  const C=2*Math.PI*42,frac=doneN/60;
+  const all=teach.flatMap(u=>u.w).concat(DAYS.flatMap(d=>d.w)),dn=Math.floor(Date.now()/864e5),wd=all[(dn*7)%all.length];
+  const D=nd<=DAYS.length?DAYS[nd-1]:null;
+  const nextCard=pt?`<div class="next"><small>LEVEL TEST READY</small><b>${pt.t} level test</b><span class="meta">20 questions · pass with 14 to unlock the next level</span><button class="cta" id="lt">${ic("trophy")}Take the test</button></div>`
+    :D?`<div class="next"><small>${doneN?"CONTINUE":"START HERE"} · DAY ${nd} · ${lvlOf(nd).t.toUpperCase()}</small><b>${D.t}</b><span class="meta">${D.w.length} words · ${D.g.h} · dialogue · quiz</span><button class="cta" id="go">${ic("play")}${doneN?"Continue lesson":"Start Day 1"}</button></div>`
+    :`<div class="next"><small>COURSE COMPLETE</small><b>Masha Allah — you finished all 60 days!</b><button class="cta" id="cert">${ic("award")}View certificate</button></div>`;
+  app.innerHTML=`<section class="hero">
+    <div class="greet"><div><h2>${gh}${S.name?", "+esc(S.name.split(" ")[0]):""}!</h2><p>${ge} — 60 days to everyday Hausa</p></div></div>
+    <div class="hrow"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#d9a441" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}"/></svg><div class="rv"><div><b>${doneN}</b><small>of 60 days</small></div></div></div>
+      <div class="hmeta"><span class="lv">${curLevel()}</span>
+      <div class="chips"><span class="hchip">${ic("flame")}${S.streak||0} day streak</span><span class="hchip">${ic("bolt")}${S.xp||0} XP</span><span class="hchip">${ic("book")}${Object.keys(S.known).length} words</span></div>
+      <div class="dayplan">Today <span class="dots">${Array.from({length:goal},(_,i)=>`<i class="${i<tn?"on":""}"></i>`).join("")}</span> ${Math.min(tn,goal)}/${goal} · <button class="lnk" id="chp">${PLAN[S.plan].t}</button></div></div></div>
+    ${nextCard}
+    ${!S.lvl.beg&&doneN<3?`<div class="dayplan">Already speak some Hausa? <button class="lnk" id="to">Test out of Beginner</button></div>`:""}
+  </section>
+  <section class="wotd"><span class="tag">WORD OF THE DAY</span><div class="hw">${wd[0]}</div><div class="en">${wd[1]}</div><div class="say">Say it: ${wd[2]}</div>${audRow("Listen",`<button class="ibtn" id="sv">${STAR}<span>${S.saved[wd[0]]?"Saved":"Save"}</span></button>`)}</section>
+  <div class="sh"><h3>Quick practice</h3></div>
+  <div class="tiles">
+    <button class="tile t-gold" data-go="quiz">${ic("quiz")}<span><b>Quick quiz</b><small>10 questions</small></span></button>
+    <button class="tile t-teal" data-go="review">${ic("cards")}<span><b>Daily review</b><small>Flashcards of your words</small></span></button>
+    <button class="tile t-clay" data-go="listen">${ic("ear")}<span><b>Listening</b><small>Hear it, pick the meaning</small></span></button>
+    <button class="tile t-plum" data-go="tr">${ic("translate")}<span><b>Translator</b><small>English ⇄ Hausa</small></span></button>
+  </div>
+  <div class="sh"><h3>Your 60-day path</h3><span>${doneN}/60 done</span></div>
+  ${LEVELS.map((L,li)=>{const built=L.from<=DAYS.length,passed=S.lvl[L.k],dd=DAYS.slice(L.from-1,L.to).filter((_,j)=>S.cdone[L.from+j]).length,open=!passed&&lvlOf(Math.min(nd,60))===L;
+    return `<details class="lvcard" ${open?"open":""}><summary><span class="lvic" style="background:${LVC[li]}">${passed?ic("tick",3):li+1}</span><span class="lvt"><b>${L.t}</b><small>${passed?"Passed · certificate earned":`Days ${L.from}–${L.to} · ${dd}/20 done`}</small><span class="bar"><i style="width:${passed?100:dd/20*100}%;background:${LVC[li]}"></i></span></span><span class="chev">${ic("chev")}</span></summary>
+    ${built?`<div class="days">${DAYS.slice(L.from-1,L.to).map((D,j)=>{const n=L.from+j,ok=S.cdone[n],un=unlocked(n);
+      return `<button class="dayrow${n===nd?" cur":""}" data-n="${n}" ${un?"":"disabled"}><span class="num${ok?" done":""}">${ok?ic("tick",3):un?n:ic("lock")}</span><span class="dt"><b>${D.t}</b><small>Day ${n} · ${ok?"Completed":n===nd?"Up next":un?"Ready":"Locked"}</small></span></button>`}).join("")}
+      <button class="dayrow test" data-lt="${L.k}" ${S.cdone[L.to]||passed?"":"disabled"}><span class="num">${ic("trophy")}</span><span class="dt"><b>${L.t} level test</b><small>${passed?"Passed · view certificate":S.cdone[L.to]?"Ready":"Finish Day "+L.to+" to unlock"}</small></span></button></div>`:""}
+    </details>`}).join("")}
+  <button class="promo" id="packs"><span class="ico">${ic("cross")}</span><span><b>Special packs</b><small>Hausa for the clinic · Corper survival</small></span></button>`;
+  $("#chp").onclick=()=>choosePlan(course);
+  const go=$("#go");if(go)go.onclick=()=>dayView(nd,0);
+  const lt=$("#lt");if(lt)lt.onclick=()=>levelTest(pt);
+  const ce=$("#cert");if(ce)ce.onclick=()=>certificate(LEVELS[2]);
+  const to=$("#to");if(to)to.onclick=()=>levelTest(LEVELS[0],true);
+  wireAud(wd[0],wd[2]);
+  const sv=$("#sv");sv.classList.toggle("saved",!!S.saved[wd[0]]);sv.onclick=()=>{toggleSave(wd[0]);sv.classList.toggle("saved",!!S.saved[wd[0]]);sv.querySelector("span").textContent=S.saved[wd[0]]?"Saved":"Save"};
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>quick(b.dataset.go));
+  app.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{const L=LEVELS.find(x=>x.k===b.dataset.lt);S.lvl[L.k]?certificate(L):levelTest(L)});
+  app.querySelectorAll(".dayrow[data-n]").forEach(b=>b.onclick=()=>dayView(+b.dataset.n,0));
+  $("#packs").onclick=()=>{tab("learn");setTimeout(()=>{const s=$("#packsec");if(s)s.scrollIntoView({behavior:"smooth"})},60)};
+}
+const myWords=()=>{const all=teach.flatMap(u=>u.w).concat(DAYS.flatMap(d=>d.w)),seen=new Set();return all.filter(w=>S.known[w[0]]&&!seen.has(w[0])&&seen.add(w[0]))};
+const allWords=()=>{const seen=new Set();return DAYS.flatMap((d,i)=>d.w.map(w=>[w,"Day "+(i+1)])).concat(U.flatMap(u=>u.w.map(w=>[w,u.t]))).filter(([w])=>!seen.has(w[0])&&seen.add(w[0]))};
+function quick(k){
+  if(k==="tr")return tab("tr");
+  const mine=myWords(),pool=mine.length>=8?mine:DAYS.slice(0,Math.max(1,Object.keys(S.cdone).length||1)).flatMap(d=>d.w);
+  if(k==="quiz"){view="practice";return quiz({t:"Quick quiz",w:pool})}
+  if(k==="review"){view="practice";return cards({t:"Daily review",w:shuf(pool).slice(0,12)})}
+  if(k==="listen"){view="practice";return listenQuiz({t:"Listening practice",w:pool})}
+}
+
+/* ---------- Learn (topics + search) ---------- */
+function home(){
+  $("#ttl").textContent="Learn";
+  const card=u=>{const p=pct(u);return `<button class="unit" data-i="${U.indexOf(u)}">${uIcon(u)}<h3>${u.t}</h3><p>${S.done[u.id]||0} of ${u.w.length} learned</p><div class="bar"><i style="width:${p}%"></i></div></button>`};
+  app.innerHTML=`<div class="search">${ic("search")}<input id="q" type="search" placeholder="Search ${allWords().length} words & phrases…" autocomplete="off" aria-label="Search English or Hausa"></div>
+  <div id="sr" class="results"></div>
+  <div id="tp"><div class="sh"><h3>Topics</h3><span>${U.filter(u=>!u.pack).length} topics</span></div>
+  <div class="units">${U.filter(u=>!u.pack).map(card).join("")}</div>
+  ${Object.entries(PACKS).map(([k,p],i)=>`<div class="sh" ${i===0?'id="packsec"':""}><h3>${p.t}</h3><span class="pk">Special pack</span></div><p class="intro" style="margin:-4px 2px 10px">${p.d} · ${U.filter(u=>u.pack===k).reduce((n,u)=>n+u.w.length,0)} phrases</p>
+  <div class="units">${U.filter(u=>u.pack===k).map(card).join("")}</div>`).join("")}
+  <p class="small">Hausa is tonal, but tones aren't written. Listen to your teacher and copy the melody.</p></div>`;
+  app.querySelectorAll(".unit").forEach(b=>b.onclick=()=>lesson(U[b.dataset.i],0));
+  const q=$("#q"),sr=$("#sr"),tp=$("#tp"),aw=allWords();
+  q.oninput=()=>{const t=q.value.trim().toLowerCase();
+    if(t.length<2){sr.innerHTML="";tp.hidden=false;return}
+    tp.hidden=true;const norm=s=>slug(s).replace(/-/g," ");
+    const hits=aw.filter(([w])=>norm(w[0]).includes(norm(t))||w[1].toLowerCase().includes(t)).slice(0,40);
+    sr.innerHTML=hits.length?`<div class="sh" style="margin-top:0"><h3>${hits.length}${hits.length===40?"+":""} results</h3></div>`+hits.map(([w,src],i)=>`<div class="res-i"><div><b>${w[0]}</b><span>${w[1]}</span><small>${src} · ${w[2]}</small></div><button class="ibtn sm" data-h="${i}" aria-label="Listen to ${w[0]}">${SPK}</button></div>`).join(""):`<p class="intro">No matches. Try a shorter word, or use the Translator.</p>`;
+    sr.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const w=hits[b.dataset.h][0];say(w[0],w[2],b)});
+  };
+}
+
+/* ---------- Practice ---------- */
+function practice(){
+  $("#ttl").textContent="Practice";
+  const mine=myWords(),due=Math.min(12,mine.length);
+  const row=(id,icon,hue,t,d)=>`<button class="prow" id="${id}"><span class="ico" style="background:${HUE[hue]}">${ic(icon)}</span><div><b>${t}</b><small>${d}</small></div><span class="go">${ic("arrow")}</span></button>`;
+  app.innerHTML=`<section class="review"><div><b>Daily review</b><small>${due?`${due} of your words are ready to review. A few minutes a day keeps them fresh.`:"Finish a lesson and your words will appear here for review."}</small><button class="cta" id="rv">${ic("play")}${due?"Review now":"Start Day 1"}</button></div><div class="due"><div><b>${due}</b><small>ready</small></div></div></section>
+  <div class="plist">
+    ${row("pc","cards","teal","Flashcards","Flip cards for any topic or pack")}
+    ${row("pq","quiz","gold","Quiz","Meaning match — both directions")}
+    ${row("pl","ear","clay","Listening","Hear the Hausa, pick the meaning")}
+    ${row("ps","heart","rose","My saved words",`${Object.keys(S.saved).length} saved · practise just these`)}
+    ${row("pt","trophy","plum","Level tests","Beginner, Intermediate and Advanced")}
+  </div>`;
+  $("#rv").onclick=()=>due?cards({t:"Daily review",w:shuf(mine).slice(0,12)}):dayView(1,0);
+  $("#pc").onclick=cardsPick;$("#pq").onclick=quizPick;
+  $("#pl").onclick=()=>picker("Listening","Your teacher says a word — you pick the meaning.",listenQuiz);
+  $("#ps").onclick=()=>{const sw=teach.flatMap(u=>u.w).concat(DAYS.flatMap(d=>d.w)).filter((w,i,a)=>S.saved[w[0]]&&a.findIndex(x=>x[0]===w[0])===i);sw.length?cards({t:"My saved words",w:sw}):toast("No saved words yet — tap Save on any word.")};
+  $("#pt").onclick=()=>tab("home");
+}
+function listenQuiz(u){
+  const pool=u.w,qs=shuf(pool).slice(0,Math.min(10,pool.length)).map(w=>({w,opts:shuf([w,...shuf(pool.filter(x=>x[1]!==w[1])).slice(0,3)]).map(x=>x[1])}));
+  let n=0,score=0;
+  const show=()=>{
+    if(n===qs.length){S.qz=(S.qz||0)+1;save();app.innerHTML=`<div class="stage"><div class="card flip"><div class="big">${score}/${qs.length}</div><div class="en">${score/qs.length>=.8?"Madalla! Your ears are sharp.":"Sannu da ƙoƙari — keep listening!"}</div></div><div class="ctl"><button class="btn fill" id="r">Again</button><button class="btn" id="b">Practice</button></div></div>`;$("#r").onclick=()=>listenQuiz(u);$("#b").onclick=()=>tab("practice");return}
+    const q=qs[n];
+    app.innerHTML=`<div class="head"><button class="back">← Practice</button><h2>${u.t}</h2></div>
+    <div class="stage"><div class="card"><p class="tip" style="margin:0;text-align:center">Tap to listen, then pick the meaning</p><div class="listen-q"><button class="ibtn" id="pl" aria-label="Play">${SPK}</button><button class="lnk tip" id="sl">Play slowly</button></div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><p class="note" id="fb" hidden></p></div>
+    <div class="ctl"><button class="btn fill" id="nx" hidden>Next</button><span class="count">Question ${n+1} / ${qs.length} · Score ${score}</span></div></div>`;
+    $(".back").onclick=()=>tab("practice");
+    $("#pl").onclick=e=>say(q.w[0],q.w[2],e.currentTarget);$("#sl").onclick=()=>say(q.w[0],q.w[2],$("#pl"),true);
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=q.opts[b.dataset.i]===q.w[1];
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(q.opts[x.dataset.i]===q.w[1])x.classList.add("right")});
+      if(ok){score++;S.known[q.w[0]]=1;addXP(10)}else b.classList.add("wrong");
+      const fb=$("#fb");fb.hidden=false;fb.textContent=(ok?"Daidai! ":"It was: ")+`${q.w[0]} — ${q.w[1]}`;
+      const nx=$("#nx");nx.hidden=false;nx.focus();nx.onclick=()=>{n++;show()};
+    });
+  };show();
+}
+
+/* ---------- Me ---------- */
+function me(){
+  $("#ttl").textContent="Me";
+  const doneN=Object.keys(S.cdone).length,words=Object.keys(S.known).length,log=S.log||{};
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);const k=d.toISOString().slice(0,10);return{k,l:d.toLocaleDateString("en-GB",{weekday:"short"}),v:log[k]||0}});
+  const mx=Math.max(30,...days.map(d=>d.v));
+  const B=[["First steps","Finish Day 1","play","teal",!!S.cdone[1]],["On fire","3-day streak","flame","clay",(S.best||S.streak||0)>=3],["Unstoppable","7-day streak","bolt","gold",(S.best||S.streak||0)>=7],
+    ["Word collector","Learn 100 words","book","leaf",words>=100],["Scholar","Learn 300 words","spark","sky",words>=300],["Quiz whiz","Finish 10 quizzes","quiz","plum",(S.qz||0)>=10],
+    ["Beginner","Pass the level test","award","teal",!!S.lvl.beg],["Intermediate","Pass the level test","award","gold",!!S.lvl.int],["Hausa master","Finish all 60 days","trophy","rose",!!S.lvl.adv]];
+  const row=(id,icon,hue,t,d)=>`<button class="prow" id="${id}"><span class="ico" style="background:${HUE[hue]}">${ic(icon)}</span><div><b>${t}</b><small>${d}</small></div><span class="go">${ic("arrow")}</span></button>`;
+  app.innerHTML=`<section class="prof"><span class="av">${S.name?esc(S.name.trim()[0].toUpperCase()):ic("user")}</span><div><b>${S.name?esc(S.name):"Your profile"}</b><small>${curLevel()} · ${S.xp||0} XP</small><span class="bar"><i style="width:${doneN/60*100}%"></i></span><small>${doneN} of 60 days complete</small></div></section>
+  <div class="stats4">
+    <div class="st" style="color:var(--clay)">${ic("flame")}<b style="color:var(--ink)">${S.streak||0}</b><small>Day streak · best ${Math.max(S.best||0,S.streak||0)}</small></div>
+    <div class="st" style="color:var(--ok)">${ic("book")}<b style="color:var(--ink)">${words}</b><small>Words learned</small></div>
+    <div class="st" style="color:var(--gold)">${ic("bolt")}<b style="color:var(--ink)">${S.xp||0}</b><small>Total XP</small></div>
+    <div class="st" style="color:var(--plum)">${ic("quiz")}<b style="color:var(--ink)">${S.qz||0}</b><small>Quizzes finished</small></div>
+  </div>
+  <div class="sh"><h3>This week</h3><span>XP per day</span></div>
+  <div class="week"><div class="cols">${days.map((d,i)=>`<div class="col${i===6?" today":""}"><div class="trk"><i style="height:${d.v/mx*100}%"></i></div><b>${d.v}</b><small>${i===6?"Today":d.l}</small></div>`).join("")}</div></div>
+  <div class="sh"><h3>Achievements</h3><span>${B.filter(b=>b[4]).length}/${B.length}</span></div>
+  <div class="badges">${B.map(b=>`<div class="bdg${b[4]?"":" off"}"><span class="bi" style="background:${HUE[b[3]]}">${ic(b[2])}</span><b>${b[0]}</b><small>${b[1]}</small></div>`).join("")}</div>
+  <div class="sh"><h3>Settings</h3></div>
+  <div class="plist">
+    ${row("mn","user","teal","Your name",S.name?esc(S.name):"Add your name for greetings and certificates")}
+    ${row("mt","chat","clay","Teacher",TEACH[S.teacher].n+" · change voice")}
+    ${row("mp","clock","gold","Daily plan",PLAN[S.plan]?PLAN[S.plan].t:"Choose your pace")}
+    ${row("mc","award","plum","Certificates",LEVELS.filter(l=>S.lvl[l.k]).length+" earned")}
+    ${row("ms","script","sky","Recording script","For your native speakers")}
+  </div>`;
+  $("#mn").onclick=()=>{app.innerHTML=`<div class="head"><button class="back">← Me</button><h2>Your name</h2></div><label for="nm">Name</label><div class="ctl" style="margin-top:6px"><input id="nm" class="inp" maxlength="40" placeholder="Your full name"><button class="btn fill" id="ok">Save</button></div>`;$("#nm").value=S.name||"";$(".back").onclick=me;$("#ok").onclick=()=>{S.name=$("#nm").value.trim();save();toast("Saved");me()}};
+  $("#mt").onclick=()=>chooseTeacher(me);$("#mp").onclick=()=>choosePlan(me);
+  $("#mc").onclick=()=>{const got=LEVELS.filter(l=>S.lvl[l.k]);got.length?certificate(got[got.length-1]):toast("Pass a level test to earn your first certificate.")};
+  $("#ms").onclick=()=>script();
+}
+
+stats();tchip();$("#tch").onclick=()=>chooseTeacher(()=>tab(view));S.teacher?tab("home"):chooseTeacher(()=>tab("home"));
+}
+</script>
+</body>
+</html>
